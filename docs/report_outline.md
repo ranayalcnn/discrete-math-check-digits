@@ -1,10 +1,195 @@
-# Report outline (Week 13, 4–6 pages, PDF)
+# Check Digits: Validators and Check-Digit Generators
 
-1. **Introduction:** the problem and why it matters in software engineering.
-2. **Mathematical background:** the definitions and theorems you use, with references to the course.
-3. **Design and implementation:** data structures, algorithms and the main functions.
-4. **Results on your data:** the outputs of the core tasks.
-5. **Theory checks and experiments:** what you measured, with plots, and how the results agree or disagree with the theory, and why.
-6. **Extensions** (if any).
-7. **Conclusion:** what worked, what did not, and what you learned.
-8. **References** (and the AI use declaration as a separate page).
+**Course:** Discrete Mathematics in Code – Fall 2026  
+**Project:** P4 – Check Digits  
+**Project Type:** Individual Project  
+**Dataset:** P4A  
+**Programming Language:** Python 3.12
+
+## 1. Introduction
+
+Check digits are mathematical values added to identification numbers to help detect errors during data entry and transmission. They are widely used in systems that process product codes, identity numbers, books, and bank account information. A single incorrect digit can cause a failed transaction, an incorrect record, or a data-processing error.
+
+The purpose of this project is to develop a Python application that validates identification numbers using five check-digit schemes: ISBN-10, UPC-A, Luhn, Turkish Identity Number (TCKN), and IBAN. The application also implements check-digit generation functions and processes the assigned P4A dataset.
+
+In addition to validation, the project investigates error-detection capabilities. Two types of errors are generated: changing one digit to another digit and swapping two adjacent different digits. The results are used to compare the practical behavior of the schemes with their mathematical properties.
+
+## 2. Mathematical Background
+
+The project is based mainly on modular arithmetic and weighted sums. A congruence
+
+\[
+a \equiv b \pmod m
+\]
+
+means that \(a\) and \(b\) have the same remainder when divided by \(m\). Check-digit algorithms use this property to determine whether a number satisfies a required mathematical condition.
+
+### 2.1 ISBN-10
+
+ISBN-10 uses a weighted sum modulo 11. For digits \(d_1,\ldots,d_{10}\), a valid number satisfies
+
+\[
+10d_1+9d_2+\cdots+2d_9+d_{10}
+\equiv 0 \pmod{11}.
+\]
+
+The final check symbol can be `X`, representing the value 10. Since 11 is prime, every nonzero residue modulo 11 has a multiplicative inverse. The weighting scheme allows ISBN-10 to detect every single-digit substitution and every adjacent transposition of different digits.
+
+### 2.2 UPC-A
+
+UPC-A uses a weighted sum modulo 10. The first eleven digits are multiplied alternately by 3 and 1, starting with weight 3. The check digit is selected so that the complete weighted sum is divisible by 10:
+
+\[
+3(d_1+d_3+\cdots+d_{11})
++(d_2+d_4+\cdots+d_{10})+d_{12}
+\equiv 0 \pmod{10}.
+\]
+
+This scheme detects single-digit substitutions. However, some adjacent transpositions can remain undetected, particularly when the two digits differ by 5.
+
+### 2.3 Luhn Algorithm
+
+The Luhn algorithm uses modulo 10 arithmetic. Starting from the rightmost digit, every second digit is doubled. If a doubled value is greater than 9, 9 is subtracted from it. The transformed digits are added, and a valid number has a total congruent to zero modulo 10.
+
+The check digit is selected to make the complete sum divisible by 10. Luhn detects single-digit substitutions, but it does not detect every adjacent transposition. In particular, the transposition 09 ↔ 90 can remain undetected.
+
+### 2.4 Turkish Identity Number (TCKN)
+
+TCKN uses two check digits calculated from the first nine digits. Let \(d_1,\ldots,d_9\) denote the first nine digits. The tenth digit is calculated as
+
+\[
+d_{10}\equiv
+7(d_1+d_3+d_5+d_7+d_9)
+-(d_2+d_4+d_6+d_8)
+\pmod{10}.
+\]
+
+The eleventh digit is
+
+\[
+d_{11}\equiv d_1+d_2+\cdots+d_{10}\pmod{10}.
+\]
+
+A valid TCKN must satisfy these relationships and must not start with zero. The two check digits provide consistency checks, although some adjacent transpositions may preserve the required modular relationships.
+
+### 2.5 IBAN
+
+IBAN validation uses the ISO 7064 MOD 97-10 check. The first four characters are moved to the end of the number. Letters are converted into numerical values, where A = 10, B = 11, and so on. The resulting integer is valid when
+
+\[
+N \equiv 1 \pmod{97}.
+\]
+
+For check-digit generation, the BBAN is followed by the country code and `00`. The remainder modulo 97 is calculated, and the check digits are obtained by subtracting that remainder from 98.
+
+## 3. Design and Implementation
+
+The project is implemented in Python and separates validation, error generation, and experiment calculations into functions.
+
+### 3.1 Data Structures
+
+- **Strings:** Identification numbers are stored as strings to preserve leading zeros and symbols such as the ISBN-10 check character `X`.
+- **Lists:** Lists store digits, generated error cases, and valid input numbers.
+- **Dictionaries:** Dictionaries organize validation functions by identification-number type.
+- **Tuples:** Tuples store experiment results, such as the number of detected errors and the total number of attempted errors.
+
+### 3.2 Main Functions
+
+The `checkdigits.py` module contains the validators and check-digit generators for the five schemes. Each scheme has a validation function and a corresponding generation function.
+
+The `experiment.py` module contains four main functions:
+
+- `single_digit_errors(number)`: generates all possible changes of one eligible digit, excluding the original digit. For IBAN, only digits after the first four characters are modified.
+- `adjacent_swaps(number)`: generates changes by swapping adjacent, different digits.
+- `detection_rate(valid_numbers, is_valid, make_errors)`: counts generated errors and determines how many are rejected by the validator.
+- `undetected_examples(valid_numbers, is_valid, make_errors)`: returns examples of modified numbers that are still accepted as valid.
+
+The experiment functions use the same validators as the main application. This keeps the error-detection experiments consistent with the implemented validation rules.
+
+## 4. Results on Your Data
+
+The assigned P4A dataset contained 40 records: eight records for each of the five identification-number types. Every record was checked using its corresponding validator.
+
+| Type | Total records | Valid | Invalid |
+|---|---:|---:|---:|
+| ISBN-10 | 8 | 5 | 3 |
+| UPC-A | 8 | 6 | 2 |
+| Luhn | 8 | 5 | 3 |
+| TCKN | 8 | 5 | 3 |
+| IBAN | 8 | 5 | 3 |
+| **Total** | **40** | **26** | **14** |
+
+The application classified 26 records as valid and 14 as invalid. Therefore, 65% of the assigned records passed validation.
+
+The implementation was also tested using known examples for all five schemes. The test suite completed successfully:
+
+**5 tests passed.**
+
+## 5. Theory Checks and Experiments
+
+Two controlled experiments were performed using only records that passed the corresponding validator. The first experiment changed one digit at a time to each of the other nine possible digits. The second experiment swapped adjacent, different digits. Each modified number was checked again. An error was counted as detected when the validator rejected the modified number.
+
+### 5.1 Single-Digit Error Detection
+
+| Scheme | Detected errors | Tried errors | Detection rate |
+|---|---:|---:|---:|
+| ISBN-10 | 441 | 441 | 100% |
+| UPC-A | 648 | 648 | 100% |
+| Luhn | 720 | 720 | 100% |
+| TCKN | 495 | 495 | 100% |
+| IBAN | 954 | 954 | 100% |
+| **Total** | **3,258** | **3,258** | **100%** |
+
+All five schemes detected every single-digit substitution generated from the valid records. This agrees with the expected single-error detection behavior of these check-digit methods.
+
+### 5.2 Adjacent-Swap Error Detection
+
+| Scheme | Detected errors | Tried errors | Detection rate |
+|---|---:|---:|---:|
+| ISBN-10 | 41 | 41 | 100% |
+| UPC-A | 51 | 61 | 83.61% |
+| Luhn | 62 | 63 | 98.41% |
+| TCKN | 42 | 46 | 91.30% |
+| IBAN | 100 | 100 | 100% |
+| **Total** | **296** | **311** | **95.18%** |
+
+The results show that adjacent-swap detection differs between schemes.
+
+ISBN-10 detected all tested adjacent swaps, which agrees with its modulo 11 weighting property. IBAN also detected all swaps in this dataset, although this experimental result alone does not prove that IBAN detects every possible adjacent transposition.
+
+UPC-A had the lowest adjacent-swap detection rate. Ten swaps remained undetected. This agrees with the known limitation of UPC-A: when adjacent digits differ by 5, the change in the weighted sum can be a multiple of 10, leaving the check condition unchanged.
+
+Luhn missed one adjacent swap:
+
+`9907936174012039` → `9097936174012039`
+
+This is consistent with the known limitation involving the transposition of 09 and 90. The transformed contributions can be equal, so the checksum remains unchanged.
+
+TCKN missed four adjacent swaps. Its check digits depend on weighted sums and modular relationships between selected digit positions. Some swaps can preserve these relationships, allowing the modified number to pass validation.
+
+### 5.3 Interpretation
+
+The experiments confirm that a high single-digit detection rate does not necessarily mean that a scheme detects every type of typing error. The mathematical structure of each checksum determines which transformations change the final check condition.
+
+The overall adjacent-swap detection rate was 95.18% for the tested records. This is an experimental measurement on the P4A dataset, not a universal probability for all possible identification numbers.
+
+## 6. Extensions
+
+No optional extension was implemented. The project was conducted individually under the instructor-approved individual project arrangement, so the core project tasks were prioritized.
+
+## 7. Conclusion
+
+This project implemented five check-digit validation and generation schemes using Python. The application processed the assigned P4A dataset, classified its records, and performed systematic error-detection experiments.
+
+All five schemes detected every single-digit substitution generated in the experiments. However, their adjacent-swap detection rates differed. ISBN-10 and IBAN detected all tested swaps, while UPC-A, Luhn, and TCKN had some undetected cases. These results demonstrate how modular arithmetic and weighted sums influence the error-detection capabilities of check-digit systems.
+
+The project provided practical experience in translating mathematical definitions into algorithms, designing test cases, processing structured input data, and interpreting experimental results. It also showed that passing unit tests and detecting common errors do not eliminate every possible limitation of a validation scheme.
+
+## 8. References
+
+1. Rosen, K. H. *Discrete Mathematics and Its Applications*, 7th Edition. Section 4.5: Applications of Number Theory.
+2. *Mini Project: Discrete Mathematics in Code*, Fall 2026. P4 – Check Digits project description and report requirements.
+3. ISO 7064:2003. *Information technology — Security techniques — Check character systems*.
+4. GS1. *GS1 General Specifications* — UPC-A check-digit calculation.
+5. International ISBN Agency. *ISBN Users' Manual* — ISBN-10 check-digit method.
+
