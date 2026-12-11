@@ -278,6 +278,7 @@ def iban_check_digits(country: str, bban: str) -> str:
     return f"{check_digits:02d}"
 
 
+
 def iban_is_valid(number: str) -> bool:
 
     # 1. Remove spaces and convert the input to uppercase
@@ -291,21 +292,37 @@ def iban_is_valid(number: str) -> bool:
     if len(number) < 5 or not number[:2].isalpha() or not number[2:4].isdigit():
         return False
 
-    # 4. Move the first four characters to the end
+    # 4. Check country-specific IBAN length
+    iban_lengths = {
+        "TR": 26,
+        "DE": 22,
+        "GB": 22
+    }
+
+    country = number[:2]
+
+    if country not in iban_lengths:
+        return False
+
+    if len(number) != iban_lengths[country]:
+        return False
+
+    # 5. Move the first four characters to the end
     rearranged = number[4:] + number[:4]
 
-    # 5. Initialize the numeric representation
+    # 6. Initialize the numeric representation
     numeric_string = ""
 
-    # 6. Convert letters into numbers
+    # 7. Convert letters into numbers
     for char in rearranged:
         if char.isalpha():
             numeric_string += str(ord(char) - ord("A") + 10)
         else:
             numeric_string += char
 
-    # 7. Check whether the remainder is equal to 1
+    # 8. Check whether the remainder is equal to 1
     return int(numeric_string) % 97 == 1
+
 
 
 def customdigit_generate(body: str) -> str:

@@ -41,10 +41,13 @@ def single_digit_errors(number: str) -> list[str]:
 def adjacent_swaps(number: str) -> list[str]:
     errors = []
 
-    for i in range(len(number) - 1):
+    # For IBAN, test only the BBAN portion
+    start = 4 if number[:2].isalpha() else 0
+
+    for i in range(start, len(number) - 1):
         if (
-            number[i].isdigit()
-            and number[i + 1].isdigit()
+            "0" <= number[i] <= "9"
+            and "0" <= number[i + 1] <= "9"
             and number[i] != number[i + 1]
         ):
             new_number = (
@@ -56,6 +59,7 @@ def adjacent_swaps(number: str) -> list[str]:
             errors.append(new_number)
 
     return errors
+
 
 
 def detection_rate(valid_numbers: list[str], is_valid, make_errors) -> tuple[int, int]:

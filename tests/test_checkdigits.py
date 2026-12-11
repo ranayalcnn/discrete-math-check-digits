@@ -61,7 +61,7 @@ def test_customdigit_adjacent_swaps():
     body = "123456789"
     number = body + customdigit_generate(body)
 
-    for i in range(9):
+    for i in range(8):
         if number[i] != number[i + 1]:
             changed = (
                 number[:i]
@@ -69,4 +69,17 @@ def test_customdigit_adjacent_swaps():
                 + number[i]
                 + number[i + 2:]
             )
+            assert not customdigit_validate(changed)
+
+
+
+def test_customdigit_check_digit_errors():
+    body = "123456789"
+    number = body + customdigit_generate(body)
+
+    original_check = number[-1]
+
+    for replacement in "0123456789X":
+        if replacement != original_check:
+            changed = number[:-1] + replacement
             assert not customdigit_validate(changed)

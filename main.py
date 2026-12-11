@@ -6,7 +6,6 @@
 
 import argparse
 from pathlib import Path
-
 import checkdigits as cd
 import experiment as ex
 
@@ -34,16 +33,45 @@ def validate_all(data: Path):
         print(f"{kind:7s} {number:28s} {'valid' if ok else 'INVALID'}")
 
 
+
 def error_experiment(data: Path):
     by_kind = {}
+
     for kind, number in read_numbers(data):
         if cd.VALIDATORS[kind](number):
             by_kind.setdefault(kind, []).append(number)
+
     for kind, numbers in by_kind.items():
         valid = cd.VALIDATORS[kind]
-        d1, t1 = ex.detection_rate(numbers, valid, ex.single_digit_errors)
-        d2, t2 = ex.detection_rate(numbers, valid, ex.adjacent_swaps)
-        print(f"{kind:7s} single-digit errors: {d1}/{t1} detected   adjacent swaps: {d2}/{t2} detected")
+
+        d1, t1 = ex.detection_rate(
+            numbers, valid, ex.single_digit_errors
+        )
+
+        d2, t2 = ex.detection_rate(
+            numbers, valid, ex.adjacent_swaps
+        )
+
+        print(
+            f"{kind:7s} single-digit errors: {d1}/{t1} detected "
+            f"adjacent swaps: {d2}/{t2} detected"
+        )
+
+        # Show undetected adjacent swaps
+        examples = ex.undetected_examples(
+            numbers,
+            valid,
+            ex.adjacent_swaps,
+            limit=20
+        )
+
+        if examples:
+            print(f"\n  Undetected adjacent swaps for {kind}:")
+            for original, changed in examples:
+                print(f"  {original} -> {changed}")
+        else:
+            print(f"  No undetected adjacent swaps for {kind}.")
+
 
 
 def main():
