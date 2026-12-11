@@ -5,7 +5,7 @@ textbook examples (or, for TCKN, a test number). Add your own tests.
 """
 
 import checkdigits as cd
-
+from checkdigits import customdigit_generate, customdigit_validate
 
 def test_isbn10():
     assert cd.isbn10_is_valid("0306406152")
@@ -37,3 +37,36 @@ def test_iban():
     assert cd.iban_is_valid("DE89370400440532013000")
     assert not cd.iban_is_valid("DE89370400440532013001")
     assert cd.iban_check_digits("DE", "370400440532013000") == "89"
+
+
+def test_customdigit_generation():
+    body = "123456789"
+    number = body + customdigit_generate(body)
+
+    assert customdigit_validate(number)
+
+
+def test_customdigit_single_digit_errors():
+    body = "123456789"
+    number = body + customdigit_generate(body)
+
+    for i in range(9):
+        for digit in "0123456789":
+            if digit != number[i]:
+                changed = number[:i] + digit + number[i + 1:]
+                assert not customdigit_validate(changed)
+
+
+def test_customdigit_adjacent_swaps():
+    body = "123456789"
+    number = body + customdigit_generate(body)
+
+    for i in range(9):
+        if number[i] != number[i + 1]:
+            changed = (
+                number[:i]
+                + number[i + 1]
+                + number[i]
+                + number[i + 2:]
+            )
+            assert not customdigit_validate(changed)

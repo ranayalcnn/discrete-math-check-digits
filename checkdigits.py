@@ -308,10 +308,44 @@ def iban_is_valid(number: str) -> bool:
     return int(numeric_string) % 97 == 1
 
 
+def customdigit_generate(body: str) -> str:
+    """Generate a CustomDigit check symbol for a 9-digit body."""
+    if len(body) != 9 or not body.isdigit():
+        raise ValueError("CustomDigit requires exactly 9 digits.")
+
+    total = 0
+
+    for i, digit in enumerate(body):
+        weight = 1 if i % 2 == 0 else 2
+        total += weight * int(digit)
+
+    check = (-6 * total) % 11
+
+    return "X" if check == 10 else str(check)
+
+
+def customdigit_validate(number: str) -> bool:
+    """Validate a 9-digit body followed by a CustomDigit symbol."""
+    if len(number) != 10:
+        return False
+
+    body = number[:9]
+    check = number[9]
+
+    if not body.isdigit():
+        return False
+
+    if check not in "0123456789X":
+        return False
+
+    return customdigit_generate(body) == check
+
+
 VALIDATORS = {
     "ISBN10": isbn10_is_valid,
     "UPC": upc_is_valid,
     "LUHN": luhn_is_valid,
     "TCKN": tckn_is_valid,
     "IBAN": iban_is_valid,
+    "CUSTOMDIGIT": customdigit_validate,
 }
