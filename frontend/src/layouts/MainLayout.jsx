@@ -15,7 +15,9 @@ function MainLayout({ activePage, setActivePage, children }) {
         <Topbar activePage={activePage} />
 
         <div className="page-content">
-          {children}
+          <div className="page-inner">
+            {children}
+          </div>
         </div>
       </main>
     </div>

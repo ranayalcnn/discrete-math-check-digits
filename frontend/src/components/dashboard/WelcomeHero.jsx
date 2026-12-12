@@ -8,19 +8,19 @@ function WelcomeHero() {
         <span className="eyebrow">CHECKMATE WORKSPACE</span>
 
         <h1>
-          Your validation
+          Check digits,
           <br />
-          <span>dashboard.</span>
+          <span>made reliable.</span>
         </h1>
 
         <p>
-          Monitor your check digit system, explore algorithms
-          and manage your validation workflow.
+          Validate numbers, explore mathematical algorithms
+          and discover how check digits detect errors.
         </p>
 
         <div className="hero-label">
           <span className="hero-label-dot"></span>
-          Discrete Mathematics Project
+          Discrete Mathematics · P4 Project
         </div>
       </div>
 

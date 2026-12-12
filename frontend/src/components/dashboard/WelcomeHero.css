@@ -4,26 +4,26 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 245px;
-  padding: 36px 42px;
-  margin-bottom: 36px;
+  min-height: 190px;
+  padding: 27px 36px;
+  margin-bottom: 28px;
   overflow: hidden;
-  border-radius: 22px;
-  background: #E9E1FA;
+  border-radius: 20px;
+  background: linear-gradient(110deg, #E9E1FA 0%, #EEE8FB 65%, #E5EAF8 100%);
 }
 
 .hero-content {
   position: relative;
   z-index: 2;
-  max-width: 580px;
+  max-width: 620px;
 }
 
 .dashboard-hero h1 {
-  margin: 17px 0 12px;
+  margin: 11px 0 9px;
   color: #34324a;
   font-family: 'Outfit', sans-serif;
-  font-size: 38px;
-  line-height: 1.15;
+  font-size: 33px;
+  line-height: 1.13;
   font-weight: 700;
 }
 
@@ -32,23 +32,23 @@
 }
 
 .dashboard-hero p {
-  max-width: 520px;
+  max-width: 510px;
   margin: 0;
   color: #716b83;
-  font-size: 14px;
-  line-height: 1.7;
+  font-size: 13px;
+  line-height: 1.6;
 }
 
 .hero-label {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  margin-top: 22px;
-  padding: 9px 13px;
+  gap: 8px;
+  margin-top: 15px;
+  padding: 8px 12px;
   border-radius: 30px;
   background: #F8F5FF;
   color: #74648f;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
 }
 
@@ -64,8 +64,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 210px;
-  height: 180px;
+  width: 155px;
+  height: 145px;
+  margin-right: 15px;
   flex-shrink: 0;
 }
 
@@ -75,14 +76,14 @@
 }
 
 .circle-one {
-  width: 165px;
-  height: 165px;
+  width: 130px;
+  height: 130px;
   background: #D9CCF4;
 }
 
 .circle-two {
-  width: 115px;
-  height: 115px;
+  width: 92px;
+  height: 92px;
   background: #C8B6ED;
 }
 
@@ -92,33 +93,33 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 72px;
-  height: 72px;
-  border-radius: 22px;
+  width: 65px;
+  height: 65px;
+  border-radius: 19px;
   background: #FFFFFF;
   color: #8068bd;
-  font-size: 38px;
+  font-size: 34px;
   font-weight: 700;
-  box-shadow: 0 8px 25px #8b72cf25;
+  box-shadow: 0 7px 20px #8b72cf20;
 }
 
 .hero-small-symbol {
   position: absolute;
-  right: 0;
-  bottom: 5px;
+  right: -5px;
+  bottom: 0;
   color: #8068bd;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
 }
 
 @media (max-width: 700px) {
   .dashboard-hero {
-    min-height: 220px;
-    padding: 27px 23px;
+    min-height: 180px;
+    padding: 23px;
   }
 
   .dashboard-hero h1 {
-    font-size: 30px;
+    font-size: 29px;
   }
 
   .hero-decoration {
