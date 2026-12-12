@@ -1,6 +1,7 @@
 
 const API_BASE_URL = 'http://127.0.0.1:8000/api'
 
+// Validate a number
 export async function validateNumber(algorithm, number) {
   const response = await fetch(`${API_BASE_URL}/validate`, {
     method: 'POST',
@@ -22,6 +23,7 @@ export async function validateNumber(algorithm, number) {
   return data
 }
 
+// Get supported algorithms
 export async function getAlgorithms() {
   const response = await fetch(`${API_BASE_URL}/algorithms`)
 
@@ -32,7 +34,7 @@ export async function getAlgorithms() {
   return response.json()
 }
 
-
+// Generate a number
 export async function generateNumber(algorithm, body, country = null) {
   const response = await fetch(`${API_BASE_URL}/generate`, {
     method: 'POST',
@@ -50,6 +52,19 @@ export async function generateNumber(algorithm, body, country = null) {
 
   if (!response.ok) {
     throw new Error(data.detail || 'Generation failed')
+  }
+
+  return data
+}
+
+// Get dataset statistics
+export async function getDatasetStats() {
+  const response = await fetch(`${API_BASE_URL}/dataset/stats`)
+
+  const data = await response.json()
+
+  if (!response.ok) {
+    throw new Error(data.detail || 'Could not load dataset statistics')
   }
 
   return data

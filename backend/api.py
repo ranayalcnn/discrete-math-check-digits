@@ -10,6 +10,8 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
+DATASET_PATH = PROJECT_ROOT / "data" / "numbers.txt"
+
 import checkdigits
 
 
@@ -74,6 +76,90 @@ def get_algorithms():
         }
         for key, value in ALGORITHMS.items()
     ]
+
+
+# Dataset statistics
+@app.get("/api/dataset/stats")
+def get_dataset_stats():
+
+    if not DATASET_PATH.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="Dataset file not found."
+        )
+
+    algorithm_stats = {
+        key: {
+            "name": value,
+            "total": 0,
+            "valid": 0,
+            "invalid": 0
+        }
+        for key, value in ALGORITHMS.items()
+    }
+
+    try:
+        with open(DATASET_PATH, "r", encoding="utf-8") as file:
+
+            for line in file:
+                line = line.strip()
+
+                # Skip empty lines and comments
+                if not line or line.startswith("#"):
+                    continue
+
+                # Split algorithm and number by whitespace
+                parts = line.split(maxsplit=1)
+
+                if len(parts) != 2:
+                    continue
+
+                algorithm, number = parts
+                algorithm = algorithm.upper()
+                number = number.strip()
+
+                if algorithm not in checkdigits.VALIDATORS:
+                    continue
+
+                validator = checkdigits.VALIDATORS[algorithm]
+
+                try:
+                    is_valid = validator(number)
+                except (ValueError, TypeError):
+                    is_valid = False
+
+                algorithm_stats[algorithm]["total"] += 1
+
+                if is_valid:
+                    algorithm_stats[algorithm]["valid"] += 1
+                else:
+                    algorithm_stats[algorithm]["invalid"] += 1
+
+    except OSError:
+        raise HTTPException(
+            status_code=500,
+            detail="Could not read dataset file."
+        )
+
+    total = sum(
+        item["total"] for item in algorithm_stats.values()
+    )
+
+    valid = sum(
+        item["valid"] for item in algorithm_stats.values()
+    )
+
+    invalid = sum(
+        item["invalid"] for item in algorithm_stats.values()
+    )
+
+    return {
+        "total": total,
+        "valid": valid,
+        "invalid": invalid,
+        "algorithms": len(ALGORITHMS),
+        "algorithm_stats": algorithm_stats
+    }
 
 
 @app.post("/api/validate")
