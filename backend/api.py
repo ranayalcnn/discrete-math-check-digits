@@ -10,7 +10,9 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
+# Dataset paths
 DATASET_PATH = PROJECT_ROOT / "data" / "numbers.txt"
+CUSTOM_DATASET_PATH = PROJECT_ROOT / "data" / "customdigit_numbers.txt"
 
 import checkdigits
 
@@ -78,14 +80,14 @@ def get_algorithms():
     ]
 
 
-# Dataset statistics
+# Main dataset statistics
 @app.get("/api/dataset/stats")
 def get_dataset_stats():
 
     if not DATASET_PATH.exists():
         raise HTTPException(
             status_code=404,
-            detail="Dataset file not found."
+            detail="Main dataset file not found."
         )
 
     algorithm_stats = {
@@ -96,6 +98,7 @@ def get_dataset_stats():
             "invalid": 0
         }
         for key, value in ALGORITHMS.items()
+        if key != "CUSTOMDIGIT"
     }
 
     try:
@@ -104,11 +107,9 @@ def get_dataset_stats():
             for line in file:
                 line = line.strip()
 
-                # Skip empty lines and comments
                 if not line or line.startswith("#"):
                     continue
 
-                # Split algorithm and number by whitespace
                 parts = line.split(maxsplit=1)
 
                 if len(parts) != 2:
@@ -118,7 +119,7 @@ def get_dataset_stats():
                 algorithm = algorithm.upper()
                 number = number.strip()
 
-                if algorithm not in checkdigits.VALIDATORS:
+                if algorithm not in algorithm_stats:
                     continue
 
                 validator = checkdigits.VALIDATORS[algorithm]
@@ -138,7 +139,7 @@ def get_dataset_stats():
     except OSError:
         raise HTTPException(
             status_code=500,
-            detail="Could not read dataset file."
+            detail="Could not read main dataset file."
         )
 
     total = sum(
@@ -154,11 +155,63 @@ def get_dataset_stats():
     )
 
     return {
+        "dataset": "Main Dataset",
         "total": total,
         "valid": valid,
         "invalid": invalid,
-        "algorithms": len(ALGORITHMS),
+        "algorithms": len(algorithm_stats),
         "algorithm_stats": algorithm_stats
+    }
+
+
+# CustomDigit dataset statistics
+@app.get("/api/dataset/customdigit/stats")
+def get_customdigit_stats():
+
+    if not CUSTOM_DATASET_PATH.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="CustomDigit dataset file not found."
+        )
+
+    total = 0
+    valid = 0
+    invalid = 0
+
+    try:
+        with open(CUSTOM_DATASET_PATH, "r", encoding="utf-8") as file:
+
+            for line in file:
+                number = line.strip()
+
+                if not number or number.startswith("#"):
+                    continue
+
+                total += 1
+
+                try:
+                    is_valid = checkdigits.customdigit_validate(number)
+                except (ValueError, TypeError):
+                    is_valid = False
+
+                if is_valid:
+                    valid += 1
+                else:
+                    invalid += 1
+
+    except OSError:
+        raise HTTPException(
+            status_code=500,
+            detail="Could not read CustomDigit dataset file."
+        )
+
+    return {
+        "dataset": "CustomDigit Dataset",
+        "algorithm": "CUSTOMDIGIT",
+        "algorithm_name": "CustomDigit",
+        "total": total,
+        "valid": valid,
+        "invalid": invalid
     }
 
 
