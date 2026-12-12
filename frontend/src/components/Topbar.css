@@ -1,24 +1,25 @@
 
 .topbar {
   width: 100%;
-  height: 78px;
-  min-height: 78px;
-  padding: 0 5%;
+  height: 68px;
+  min-height: 68px;
+  padding: 0 32px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #ffffffa6;
-  border-bottom: 1px solid #eeebf5;
+  background: #FFFFFF;
+  border-bottom: 1px solid #EEEAF4;
   box-sizing: border-box;
 }
 
 .breadcrumb {
-  color: #aaa5bc;
+  color: #AAA5BC;
   font-size: 12px;
 }
 
 .breadcrumb strong {
-  color: #504b67;
+  color: #504B67;
+  font-weight: 700;
 }
 
 .topbar-right {
@@ -26,7 +27,7 @@
   align-items: center;
   gap: 10px;
   font-size: 11px;
-  color: #88839d;
+  color: #88839D;
 }
 
 .status-dot {
@@ -34,21 +35,27 @@
   height: 7px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #8acdb4;
-  box-shadow: 0 0 0 4px #8acdb422;
+  background: #8ACDB4;
+  box-shadow: 0 0 0 4px #8ACDB422;
 }
 
 .top-avatar {
-  margin-left: 12px;
-  width: 33px;
-  height: 33px;
+  margin-left: 10px;
+  width: 32px;
+  height: 32px;
   flex-shrink: 0;
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #e7defe;
-  color: #8269c4;
+  background: #E7DEFE;
+  color: #8269C4;
   font-weight: 800;
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    padding: 0 18px;
+  }
 }
 
 @media (max-width: 430px) {

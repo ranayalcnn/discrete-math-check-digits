@@ -1,9 +1,19 @@
 
 .dashboard-page {
+  --surface: #FFFFFF;
+  --page-bg: #FAF9FC;
+  --border-color: #EBE8F1;
+  --text-primary: #34324A;
+  --text-secondary: #89839B;
+  --accent: #8068BD;
+  --accent-soft: #F0EBFA;
+  --card-radius: 16px;
+  --card-shadow: 0 3px 14px rgba(48, 43, 69, 0.035);
+
   width: 100%;
   min-width: 0;
-  padding: 32px 38px 24px;
-  color: #34324a;
+  padding: 27px 32px 24px;
+  color: var(--text-primary);
   overflow-x: hidden;
 }
 
@@ -15,22 +25,23 @@
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   gap: 18px;
-  margin-bottom: 36px;
+  margin-bottom: 29px;
+  align-items: stretch;
 }
 
 .dashboard-footer {
   display: flex;
   justify-content: space-between;
   gap: 15px;
-  padding: 18px 0 5px;
-  border-top: 1px solid #eeebf5;
-  color: #aaa5bc;
+  padding: 16px 0 5px;
+  border-top: 1px solid var(--border-color);
+  color: #AAA5BC;
   font-size: 10px;
 }
 
 @media (max-width: 1100px) {
   .dashboard-page {
-    padding: 28px 24px;
+    padding: 24px;
   }
 
   .dashboard-main-grid {
@@ -47,5 +58,3 @@
     flex-direction: column;
   }
 }
-
-

@@ -1,6 +1,6 @@
 
 .dashboard-section {
-  margin-bottom: 34px;
+  margin-bottom: 30px;
 }
 
 .section-heading {
@@ -8,7 +8,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .section-heading h2 {
@@ -27,37 +27,53 @@
 .dashboard-stats {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 15px;
+  gap: 14px;
 }
 
 .stat-card {
+  --stat-accent: #A895D9;
+
+  position: relative;
   min-width: 0;
-  min-height: 158px;
+  min-height: 145px;
   padding: 19px;
-  border: 1px solid #E9E5F0;
-  border-radius: 18px;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid #EBE8F1;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px rgba(48, 43, 69, 0.035);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--stat-accent);
+}
+
 .stat-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 25px #302B4512;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(48, 43, 69, 0.08);
 }
 
 .stat-lavender {
-  background: #E8E0F7;
+  --stat-accent: #A895D9;
 }
 
 .stat-mint {
-  background: #DCECE5;
+  --stat-accent: #82BDA1;
 }
 
 .stat-peach {
-  background: #F3E1DE;
+  --stat-accent: #D99B91;
 }
 
 .stat-blue {
-  background: #DCE6F3;
+  --stat-accent: #8CB8D9;
 }
 
 .stat-card-top {
@@ -81,23 +97,23 @@
   height: 32px;
   flex-shrink: 0;
   border-radius: 10px;
-  background: #FFFFFFB8;
-  color: #67568F;
+  background: #F2EFF9;
+  color: var(--stat-accent);
   font-size: 16px;
   font-weight: 700;
 }
 
 .stat-value {
-  margin-top: 15px;
+  margin-top: 14px;
   color: #302B45;
   font-family: 'Outfit', sans-serif;
-  font-size: 32px;
+  font-size: 31px;
   font-weight: 700;
 }
 
 .stat-description {
   margin-top: 3px;
-  color: #777187;
+  color: #9690A9;
   font-size: 10px;
 }
 
@@ -119,12 +135,12 @@
   }
 
   .stat-card {
-    min-height: 140px;
+    min-height: 135px;
     padding: 16px;
   }
 
   .stat-value {
-    font-size: 29px;
+    font-size: 28px;
   }
 }
 

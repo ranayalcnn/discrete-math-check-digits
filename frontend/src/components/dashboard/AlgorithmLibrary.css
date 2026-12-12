@@ -10,65 +10,66 @@
   align-items: center;
   gap: 12px;
   min-width: 0;
-  padding: 17px;
-  border: 1px solid #eeebf5;
-  border-radius: 15px;
-  background: #ffffff;
+  padding: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .algorithm-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 20px #34324a0b;
+  box-shadow: 0 7px 18px rgba(48, 43, 69, 0.07);
 }
 
 .algorithm-indicator {
-  width: 9px;
-  height: 38px;
+  width: 4px;
+  height: 37px;
   border-radius: 8px;
   flex-shrink: 0;
 }
 
 .indicator-lavender {
-  background: #B9A4E5;
+  background: #A895D9;
 }
 
 .indicator-blue {
-  background: #9BC9EB;
+  background: #8CB8D9;
 }
 
 .indicator-mint {
-  background: #9ACDAD;
+  background: #82BDA1;
 }
 
 .indicator-peach {
-  background: #F0B58E;
+  background: #D99B91;
 }
 
 .indicator-pink {
-  background: #E9B2C8;
+  background: #D7A2BC;
 }
 
 .indicator-gray {
-  background: #C9C5D2;
+  background: #B9B4C5;
 }
 
 .algorithm-card h3 {
   margin: 0 0 4px;
-  color: #454158;
+  color: var(--text-primary);
   font-size: 12px;
 }
 
 .algorithm-card p {
   margin: 0;
-  color: #aaa5bc;
+  color: var(--text-secondary);
   font-size: 10px;
   line-height: 1.4;
 }
 
 .algorithm-check {
   margin-left: auto;
-  color: #8bc9a1;
+  color: #82BDA1;
   font-size: 14px;
 }
 

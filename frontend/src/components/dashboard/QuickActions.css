@@ -13,11 +13,12 @@
   align-items: center;
   gap: 13px;
   width: 100%;
-  padding: 13px 9px;
+  padding: 14px 9px;
   border: none;
-  border-bottom: 1px solid #f1eff5;
+  border-bottom: 1px solid var(--border-color);
   background: transparent;
   text-align: left;
+  cursor: pointer;
   transition: background 0.2s ease;
 }
 
@@ -26,35 +27,28 @@
 }
 
 .action-item:hover {
-  border-radius: 12px;
-  background: #F8F7FC;
+  border-radius: 10px;
+  background: #F8F6FC;
 }
 
 .action-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 39px;
-  height: 39px;
-  border-radius: 12px;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--accent-soft);
+  color: var(--accent);
   font-size: 17px;
   font-weight: 700;
   flex-shrink: 0;
 }
 
-.action-purple {
-  background: #E9E1FA;
-  color: #8068bd;
-}
-
-.action-blue {
-  background: #DCEEFF;
-  color: #5687b1;
-}
-
+.action-blue,
 .action-peach {
-  background: #FFE8D8;
-  color: #b77b53;
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .action-text {
@@ -66,16 +60,21 @@
 }
 
 .action-text strong {
-  color: #454158;
+  color: var(--text-primary);
   font-size: 12px;
 }
 
 .action-text small {
-  color: #aaa5bc;
+  color: var(--text-secondary);
   font-size: 10px;
 }
 
 .action-arrow {
-  color: #aaa5bc;
-  font-size: 17px;
+  color: #A49BB8;
+  font-size: 16px;
+  transition: transform 0.2s ease;
+}
+
+.action-item:hover .action-arrow {
+  transform: translate(2px, -2px);
 }

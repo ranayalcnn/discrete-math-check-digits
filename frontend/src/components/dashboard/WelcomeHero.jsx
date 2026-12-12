@@ -8,14 +8,14 @@ function WelcomeHero() {
         <span className="eyebrow">CHECKMATE WORKSPACE</span>
 
         <h1>
-          Check digits,
+          Smart validation.
           <br />
-          <span>made reliable.</span>
+          <span>Mathematical accuracy.</span>
         </h1>
 
         <p>
-          Validate numbers, explore mathematical algorithms
-          and discover how check digits detect errors.
+          Explore check digit algorithms, validate numbers
+          and understand how mathematical rules detect errors.
         </p>
 
         <div className="hero-label">
@@ -24,11 +24,38 @@ function WelcomeHero() {
         </div>
       </div>
 
-      <div className="hero-decoration animate-float">
-        <div className="hero-circle circle-one"></div>
-        <div className="hero-circle circle-two"></div>
-        <div className="hero-symbol">✓</div>
-        <span className="hero-small-symbol">01</span>
+      <div className="hero-demo">
+        <div className="hero-demo-header">
+          <div>
+            <span className="demo-caption">VALIDATION SAMPLE</span>
+            <strong>Check digit analysis</strong>
+          </div>
+          <span className="demo-status">VALID</span>
+        </div>
+
+        <div className="demo-number-row">
+          <div className="demo-digit">
+            <span>NUMBER BODY</span>
+            <strong>4821</strong>
+          </div>
+
+          <span className="demo-plus">+</span>
+
+          <div className="demo-digit check-digit">
+            <span>CHECK DIGIT</span>
+            <strong>7</strong>
+          </div>
+        </div>
+
+        <div className="demo-divider"></div>
+
+        <div className="demo-result">
+          <span className="demo-result-icon">✓</span>
+          <div>
+            <strong>Validation successful</strong>
+            <small>Checksum condition satisfied</small>
+          </div>
+        </div>
       </div>
     </section>
   )

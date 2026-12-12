@@ -1,13 +1,13 @@
 
 .sidebar {
-  width: 255px;
-  min-width: 255px;
-  max-width: 255px;
-  flex: 0 0 255px;
+  width: 235px;
+  min-width: 235px;
+  max-width: 235px;
+  flex: 0 0 235px;
   min-height: 100vh;
-  padding: 30px 20px 20px;
-  background: rgba(255, 255, 255, 0.92);
-  border-right: 1px solid #eeebf5;
+  padding: 25px 17px 18px;
+  background: #FFFFFF;
+  border-right: 1px solid #EEEAF4;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
@@ -16,78 +16,80 @@
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 55px;
+  gap: 11px;
+  margin-bottom: 42px;
 }
 
 .brand-icon {
-  width: 43px;
-  height: 43px;
+  width: 41px;
+  height: 41px;
   flex-shrink: 0;
-  border-radius: 14px;
+  border-radius: 13px;
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, #b9a4f5, #92c9ed);
+  background: linear-gradient(135deg, #B9A4F5, #92C9ED);
   color: white;
-  font-size: 23px;
-  box-shadow: 0 6px 15px #b9a4f555;
+  font-size: 22px;
+  box-shadow: 0 5px 13px #B9A4F533;
 }
 
 .brand h2 {
   font-family: 'Outfit', sans-serif;
-  font-size: 21px;
+  font-size: 20px;
   margin: 0;
+  color: #34324A;
 }
 
 .brand span {
   font-size: 10px;
-  color: #9995ae;
+  color: #9995AE;
 }
 
 .menu-label {
-  color: #aaa5bc;
+  color: #AAA5BC;
   font-size: 10px;
   font-weight: 800;
-  letter-spacing: 1.5px;
-  margin: 0 0 14px 12px;
+  letter-spacing: 1.4px;
+  margin: 0 0 12px 11px;
 }
 
 .navigation {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 5px;
 }
 
 .nav-item {
   display: flex;
   align-items: center;
-  gap: 13px;
+  gap: 12px;
   width: 100%;
-  padding: 13px 14px;
+  padding: 11px 13px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 11px;
   color: #858198;
   background: transparent;
   text-align: left;
+  font-size: 13px;
   cursor: pointer;
-  transition: background 0.25s ease, color 0.25s ease;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .nav-item:hover {
-  background: #f4f0ff;
-  color: #8069c7;
+  background: #F7F4FC;
+  color: #8069C7;
 }
 
 .nav-item.active {
-  color: #8069c7;
-  background: linear-gradient(100deg, #eee8ff, #f3f1ff);
+  color: #8069C7;
+  background: #F0EBFA;
   font-weight: 700;
 }
 
 .nav-icon {
   width: 20px;
   flex-shrink: 0;
-  font-size: 19px;
+  font-size: 18px;
   text-align: center;
 }
 
@@ -96,45 +98,47 @@
 }
 
 .project-card {
-  padding: 18px;
-  border-radius: 16px;
-  background: linear-gradient(135deg, #eee8ff, #e6f2ff);
-  margin-bottom: 22px;
+  padding: 15px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #F0EBFA, #EAF2FA);
+  margin-bottom: 17px;
 }
 
 .project-card span {
-  color: #947bdb;
-  font-size: 20px;
+  color: #947BDB;
+  font-size: 19px;
 }
 
 .project-card p {
-  font-size: 13px;
+  margin: 9px 0 6px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.5;
+  color: #514B68;
 }
 
 .project-card small {
-  color: #9288ac;
+  color: #9288AC;
   font-size: 10px;
 }
 
 .profile {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding-top: 17px;
-  border-top: 1px solid #eeeaf5;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid #EEEAF5;
 }
 
 .avatar {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   flex-shrink: 0;
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #e7defe;
-  color: #8269c4;
+  background: #E7DEFE;
+  color: #8269C4;
   font-weight: 800;
 }
 
@@ -144,7 +148,11 @@
   font-size: 11px;
 }
 
+.profile strong {
+  color: #514B68;
+}
+
 .profile small {
-  color: #aaa5bc;
+  color: #AAA5BC;
   margin-top: 4px;
 }

@@ -1,11 +1,12 @@
 
 .dashboard-panel {
   min-width: 0;
-  padding: 24px;
-  border: 1px solid #E9E5F0;
-  border-radius: 19px;
-  background: #FFFFFF;
-  box-shadow: 0 4px 18px #302B4508;
+  height: 100%;
+  padding: 23px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
 }
 
 .panel-heading {
@@ -13,14 +14,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 25px;
+  margin-bottom: 22px;
 }
 
 .panel-heading h2 {
   margin: 6px 0 0;
-  color: #302B45;
+  color: var(--text-primary);
   font-family: 'Outfit', sans-serif;
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 700;
 }
 
@@ -28,12 +29,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 35px;
-  height: 35px;
-  border-radius: 11px;
-  background: #EEE9F8;
-  color: #7863AD;
-  font-size: 18px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 17px;
 }
 
 .validation-content {
@@ -41,7 +42,7 @@
   align-items: center;
   justify-content: center;
   gap: 35px;
-  min-height: 175px;
+  min-height: 170px;
 }
 
 .donut-wrapper {
@@ -54,11 +55,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 145px;
-  height: 145px;
-  border: none;
+  width: 140px;
+  height: 140px;
   border-radius: 50%;
-  background: #E9E5F0;
   position: relative;
 }
 
@@ -67,27 +66,27 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 105px;
-  height: 105px;
+  width: 102px;
+  height: 102px;
   border-radius: 50%;
   background: #FFFFFF;
 }
 
 .donut-center strong {
-  color: #302B45;
+  color: var(--text-primary);
   font-family: 'Outfit', sans-serif;
   font-size: 29px;
 }
 
 .donut-center span {
-  color: #9690A9;
+  color: var(--text-secondary);
   font-size: 10px;
 }
 
 .validation-legend {
   display: flex;
   flex-direction: column;
-  gap: 23px;
+  gap: 22px;
 }
 
 .legend-item {
@@ -97,8 +96,8 @@
 }
 
 .legend-dot {
-  width: 11px;
-  height: 11px;
+  width: 10px;
+  height: 10px;
   border-radius: 4px;
   flex-shrink: 0;
 }
@@ -123,7 +122,7 @@
 }
 
 .legend-item div span {
-  color: #9690A9;
+  color: var(--text-secondary);
   font-size: 10px;
 }
 
@@ -131,10 +130,10 @@
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  margin-top: 18px;
-  padding-top: 15px;
-  border-top: 1px solid #EEEAF3;
-  color: #9690A9;
+  margin-top: 17px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-secondary);
   font-size: 10px;
 }
 
