@@ -1,0 +1,150 @@
+
+.sidebar {
+  width: 255px;
+  min-width: 255px;
+  max-width: 255px;
+  flex: 0 0 255px;
+  min-height: 100vh;
+  padding: 30px 20px 20px;
+  background: rgba(255, 255, 255, 0.92);
+  border-right: 1px solid #eeebf5;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 55px;
+}
+
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #b9a4f5, #92c9ed);
+  color: white;
+  font-size: 23px;
+  box-shadow: 0 6px 15px #b9a4f555;
+}
+
+.brand h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 21px;
+  margin: 0;
+}
+
+.brand span {
+  font-size: 10px;
+  color: #9995ae;
+}
+
+.menu-label {
+  color: #aaa5bc;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin: 0 0 14px 12px;
+}
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 13px 14px;
+  border: 0;
+  border-radius: 12px;
+  color: #858198;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.nav-item:hover {
+  background: #f4f0ff;
+  color: #8069c7;
+}
+
+.nav-item.active {
+  color: #8069c7;
+  background: linear-gradient(100deg, #eee8ff, #f3f1ff);
+  font-weight: 700;
+}
+
+.nav-icon {
+  width: 20px;
+  flex-shrink: 0;
+  font-size: 19px;
+  text-align: center;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.project-card {
+  padding: 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #eee8ff, #e6f2ff);
+  margin-bottom: 22px;
+}
+
+.project-card span {
+  color: #947bdb;
+  font-size: 20px;
+}
+
+.project-card p {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.project-card small {
+  color: #9288ac;
+  font-size: 10px;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-top: 17px;
+  border-top: 1px solid #eeeaf5;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e7defe;
+  color: #8269c4;
+  font-weight: 800;
+}
+
+.profile strong,
+.profile small {
+  display: block;
+  font-size: 11px;
+}
+
+.profile small {
+  color: #aaa5bc;
+  margin-top: 4px;
+}

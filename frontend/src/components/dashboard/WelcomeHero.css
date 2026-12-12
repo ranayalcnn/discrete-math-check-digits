@@ -1,0 +1,127 @@
+
+.dashboard-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 245px;
+  padding: 36px 42px;
+  margin-bottom: 36px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #E9E1FA;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 580px;
+}
+
+.dashboard-hero h1 {
+  margin: 17px 0 12px;
+  color: #34324a;
+  font-family: 'Outfit', sans-serif;
+  font-size: 38px;
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.dashboard-hero h1 span {
+  color: #8068bd;
+}
+
+.dashboard-hero p {
+  max-width: 520px;
+  margin: 0;
+  color: #716b83;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 22px;
+  padding: 9px 13px;
+  border-radius: 30px;
+  background: #F8F5FF;
+  color: #74648f;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.hero-label-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8b72cf;
+}
+
+.hero-decoration {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 210px;
+  height: 180px;
+  flex-shrink: 0;
+}
+
+.hero-circle {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.circle-one {
+  width: 165px;
+  height: 165px;
+  background: #D9CCF4;
+}
+
+.circle-two {
+  width: 115px;
+  height: 115px;
+  background: #C8B6ED;
+}
+
+.hero-symbol {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 22px;
+  background: #FFFFFF;
+  color: #8068bd;
+  font-size: 38px;
+  font-weight: 700;
+  box-shadow: 0 8px 25px #8b72cf25;
+}
+
+.hero-small-symbol {
+  position: absolute;
+  right: 0;
+  bottom: 5px;
+  color: #8068bd;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+@media (max-width: 700px) {
+  .dashboard-hero {
+    min-height: 220px;
+    padding: 27px 23px;
+  }
+
+  .dashboard-hero h1 {
+    font-size: 30px;
+  }
+
+  .hero-decoration {
+    display: none;
+  }
+}
