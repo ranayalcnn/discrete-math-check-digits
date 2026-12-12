@@ -13,62 +13,63 @@
 
 .section-heading h2 {
   margin: 6px 0 0;
-  color: #34324a;
+  color: #302B45;
   font-family: 'Outfit', sans-serif;
   font-size: 21px;
   font-weight: 700;
 }
 
 .section-note {
-  color: #aaa5bc;
+  color: #9690A9;
   font-size: 11px;
 }
 
 .dashboard-stats {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 17px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 15px;
 }
 
 .stat-card {
   min-width: 0;
   min-height: 158px;
-  padding: 21px;
-  border: 1px solid #eeebf5;
+  padding: 19px;
+  border: 1px solid #E9E5F0;
   border-radius: 18px;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .stat-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 25px #34324a0c;
+  box-shadow: 0 10px 25px #302B4512;
 }
 
 .stat-lavender {
-  background: #E9E1FA;
+  background: #E8E0F7;
 }
 
 .stat-mint {
-  background: #DDF2E5;
+  background: #DCECE5;
 }
 
 .stat-peach {
-  background: #FFE8D8;
+  background: #F3E1DE;
 }
 
 .stat-blue {
-  background: #DCEEFF;
+  background: #DCE6F3;
 }
 
 .stat-card-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 6px;
 }
 
 .stat-title {
-  color: #716b83;
-  font-size: 12px;
+  color: #625C75;
+  font-size: 11px;
   font-weight: 600;
 }
 
@@ -76,30 +77,37 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 11px;
-  background: #ffffffa8;
-  color: #62577d;
-  font-size: 17px;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #FFFFFFB8;
+  color: #67568F;
+  font-size: 16px;
   font-weight: 700;
 }
 
 .stat-value {
   margin-top: 15px;
-  color: #34324a;
+  color: #302B45;
   font-family: 'Outfit', sans-serif;
-  font-size: 34px;
+  font-size: 32px;
   font-weight: 700;
 }
 
 .stat-description {
   margin-top: 3px;
-  color: #817b91;
-  font-size: 11px;
+  color: #777187;
+  font-size: 10px;
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1250px) {
+  .dashboard-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 850px) {
   .dashboard-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

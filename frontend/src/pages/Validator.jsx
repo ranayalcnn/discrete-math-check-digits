@@ -10,6 +10,15 @@ function Validator() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
+  const descriptions = {
+    ISBN10: 'ISBN-10 validation using modulo 11.',
+    UPC: 'UPC-A validation using weighted modulo 10.',
+    LUHN: 'Luhn checksum validation.',
+    TCKN: '11-digit Turkish identity number validation.',
+    IBAN: 'IBAN validation using modulo 97.',
+    CUSTOMDIGIT: 'Custom check-digit validation using modulo 11.',
+  }
+
   async function handleValidate() {
     if (!number.trim()) {
       setError('Please enter a number.')
@@ -22,7 +31,7 @@ function Validator() {
     setResult(null)
 
     try {
-      const data = await validateNumber(algorithm, number)
+      const data = await validateNumber(algorithm, number.trim())
       setResult(data)
     } catch (err) {
       setError(err.message)
@@ -52,6 +61,7 @@ function Validator() {
         <select
           id="algorithm"
           value={algorithm}
+          disabled={loading}
           onChange={(e) => {
             setAlgorithm(e.target.value)
             setResult(null)
@@ -66,12 +76,17 @@ function Validator() {
           <option value="CUSTOMDIGIT">CustomDigit</option>
         </select>
 
+        <div className="algorithm-hint">
+          {descriptions[algorithm]}
+        </div>
+
         <label htmlFor="number">Number to Validate</label>
         <input
           id="number"
           type="text"
           placeholder="Enter your number..."
           value={number}
+          disabled={loading}
           onChange={(e) => {
             setNumber(e.target.value)
             setResult(null)
@@ -83,6 +98,7 @@ function Validator() {
         />
 
         <button
+          type="button"
           className="validate-button"
           onClick={handleValidate}
           disabled={loading}
@@ -91,14 +107,19 @@ function Validator() {
         </button>
 
         {error && (
-          <div className="validation-result invalid-result">
+          <div className="validation-result invalid-result" role="alert">
             <strong>Validation Error</strong>
             <p>{error}</p>
           </div>
         )}
 
         {result && (
-          <div className={`validation-result ${result.is_valid ? 'valid-result' : 'invalid-result'}`}>
+          <div
+            className={`validation-result ${
+              result.is_valid ? 'valid-result' : 'invalid-result'
+            }`}
+            role="status"
+          >
             <div className="result-top">
               <span className="result-symbol">
                 {result.is_valid ? '✓' : '✕'}

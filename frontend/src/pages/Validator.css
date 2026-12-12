@@ -14,6 +14,7 @@
   font-family: 'Outfit', sans-serif;
   font-size: 34px;
   margin: 12px 0;
+  color: #302B45;
 }
 
 .page-intro h1 span {
@@ -28,10 +29,10 @@
 .validator-card {
   max-width: 720px;
   padding: 32px;
-  border: 1px solid #eeebf5;
+  border: 1px solid #E9E5F0;
   border-radius: 22px;
-  background: #ffffffdc;
-  box-shadow: 0 10px 35px #65558b0c;
+  background: #ffffff;
+  box-shadow: 0 8px 25px #302B4508;
 }
 
 .validator-card-heading {
@@ -44,11 +45,12 @@
 .validator-card-heading h2 {
   font-family: 'Outfit', sans-serif;
   font-size: 21px;
+  color: #302B45;
   margin: 0 0 7px;
 }
 
 .validator-card-heading p {
-  color: #aaa5bc;
+  color: #9690A9;
   font-size: 12px;
   margin: 0;
 }
@@ -59,13 +61,14 @@
   display: grid;
   place-items: center;
   border-radius: 14px;
-  color: #8b72cf;
-  background: #eee8ff;
+  color: #7863AD;
+  background: #EEE9F8;
   font-size: 22px;
 }
 
 .validator-card label {
   display: block;
+  color: #514B65;
   font-size: 12px;
   font-weight: 700;
   margin: 20px 0 9px;
@@ -73,12 +76,13 @@
 
 .validator-card input,
 .validator-card select {
+  box-sizing: border-box;
   width: 100%;
   padding: 14px 15px;
-  border: 1px solid #e9e5f1;
+  border: 1px solid #E9E5F0;
   border-radius: 11px;
-  background: #fbfaff;
-  color: #504b67;
+  background: #FAF9FC;
+  color: #504B67;
   outline: none;
   font: inherit;
   font-size: 13px;
@@ -87,8 +91,17 @@
 
 .validator-card input:focus,
 .validator-card select:focus {
-  border-color: #aa96e6;
-  box-shadow: 0 0 0 4px #aa96e61c;
+  border-color: #A895D9;
+  box-shadow: 0 0 0 4px #A895D91C;
+}
+
+.algorithm-hint {
+  margin-top: 9px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: #F2EFF8;
+  color: #777187;
+  font-size: 11px;
 }
 
 .validate-button {
@@ -97,16 +110,16 @@
   margin-top: 25px;
   border: none;
   border-radius: 12px;
-  background: linear-gradient(100deg, #a991e7, #8dbce5);
+  background: linear-gradient(105deg, #A895D9, #8CAED4);
   color: white;
   font-weight: 700;
   cursor: pointer;
   transition: 0.25s;
 }
 
-.validate-button:hover {
+.validate-button:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px #a991e755;
+  box-shadow: 0 8px 20px #A895D944;
 }
 
 .validate-button:disabled {
@@ -122,15 +135,15 @@
 }
 
 .valid-result {
-  background: #edf9f3;
-  border: 1px solid #d4eee0;
-  color: #398563;
+  background: #EAF5EF;
+  border: 1px solid #D5E9DD;
+  color: #43866A;
 }
 
 .invalid-result {
-  background: #fff0f3;
-  border: 1px solid #f5dce3;
-  color: #c46d89;
+  background: #F8EBE9;
+  border: 1px solid #EFDAD6;
+  color: #B56E67;
 }
 
 .result-top {
