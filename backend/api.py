@@ -447,3 +447,62 @@ def get_experiment_results():
         },
         "results": results
     }
+
+@app.get("/api/dataset/records")
+def get_dataset_records():
+    if not DATASET_PATH.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="Main dataset file not found."
+        )
+
+    records = []
+
+    try:
+        with open(DATASET_PATH, "r", encoding="utf-8") as file:
+            for line in file:
+                line = line.strip()
+
+                if not line or line.startswith("#"):
+                    continue
+
+                parts = line.split(maxsplit=1)
+
+                if len(parts) != 2:
+                    continue
+
+                algorithm, number = parts
+                algorithm = algorithm.upper()
+                number = number.strip()
+
+                if algorithm not in checkdigits.VALIDATORS:
+                    continue
+
+                try:
+                    is_valid = checkdigits.VALIDATORS[algorithm](number)
+                except (ValueError, TypeError):
+                    is_valid = False
+
+                records.append({
+                    "id": len(records) + 1,
+                    "algorithm": algorithm,
+                    "algorithm_name": ALGORITHMS.get(
+                        algorithm, algorithm
+                    ),
+                    "number": number,
+                    "is_valid": is_valid,
+                    "status": "Valid" if is_valid else "Invalid"
+                })
+
+    except OSError:
+        raise HTTPException(
+            status_code=500,
+            detail="Could not read main dataset file."
+        )
+
+    return {
+        "total": len(records),
+        "valid": sum(1 for item in records if item["is_valid"]),
+        "invalid": sum(1 for item in records if not item["is_valid"]),
+        "records": records
+    }

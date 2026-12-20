@@ -94,3 +94,15 @@ export async function getExperimentResults() {
 
   return data
 }
+
+// Get main dataset records
+export async function getDatasetRecords() {
+  const response = await fetch(`${API_BASE_URL}/dataset/records`)
+  const data = await response.json()
+
+  if (!response.ok) {
+    throw new Error(data.detail || 'Could not load dataset records')
+  }
+
+  return data
+}
