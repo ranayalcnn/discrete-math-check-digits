@@ -1,31 +1,40 @@
-
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
-
-/* ==============================
-   GLOBAL VARIABLES
-============================== */
 
 :root {
   font-family: 'DM Sans', sans-serif;
-  color: #34324a;
-  background: #f8f7fc;
+  color: #25243a;
+  background: #f6f7fb;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  font-smooth: always;
 
-  --color-primary: #8b72cf;
-  --color-primary-light: #eee8ff;
-  --color-blue: #92c9ed;
-  --color-text: #34324a;
-  --color-muted: #aaa5bc;
-  --color-border: #eeebf5;
-  --color-background: #f8f7fc;
+  --color-primary: #7562b5;
+  --color-primary-dark: #62509f;
+  --color-primary-light: #f0edfa;
+
+  --color-blue: #7da9cf;
+  --color-green: #5b9b7c;
+  --color-red: #c87979;
+  --color-orange: #c58d68;
+
+  --color-text: #25243a;
+  --color-muted: #85849a;
+  --color-border: #e9e9f1;
+  --color-background: #f6f7fb;
   --color-white: #ffffff;
-}
 
-/* ==============================
-   RESET
-============================== */
+  --surface: #ffffff;
+  --surface-soft: #fafaff;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  --shadow-card: 0 2px 10px rgba(35, 33, 60, 0.035);
+  --shadow-hover: 0 8px 24px rgba(35, 33, 60, 0.07);
+
+  --page-padding: 32px;
+}
 
 * {
   box-sizing: border-box;
@@ -54,29 +63,83 @@ button {
   cursor: pointer;
 }
 
+button:disabled {
+  cursor: not-allowed;
+}
+
 #root {
   min-height: 100vh;
 }
 
-/* ==============================
-   GLOBAL TEXT STYLES
-============================== */
-
 .eyebrow {
-  color: var(--color-muted);
+  display: block;
+  color: var(--color-primary);
   font-size: 10px;
   font-weight: 800;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
 }
 
-/* ==============================
-   GLOBAL ANIMATIONS
-============================== */
+.page-intro,
+.dataset-header,
+.experiments-header {
+  margin-bottom: 28px;
+}
+
+.page-intro h1,
+.dataset-header h1,
+.experiments-header h1 {
+  margin: 9px 0 7px;
+  color: var(--color-text);
+  font-family: 'Outfit', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+
+.page-intro h1 span,
+.dataset-header h1 span,
+.experiments-header h1 span {
+  color: var(--color-primary);
+}
+
+.page-intro p,
+.dataset-header p,
+.experiments-header p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.eyebrow,
+.cd-eyebrow,
+.cd-section-label {
+  text-transform: uppercase;
+}
+
+input,
+select,
+textarea {
+  color: var(--color-text);
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+  outline: 3px solid rgba(117, 98, 181, 0.18);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.6;
+}
 
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(10px);
   }
 
   to {
@@ -85,12 +148,32 @@ button {
   }
 }
 
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0) rotate(0deg);
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
   }
 
-  50% {
-    transform: translateY(-12px) rotate(8deg);
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --page-padding: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --page-padding: 16px;
+  }
+
+  .page-intro h1,
+  .dataset-header h1,
+  .experiments-header h1 {
+    font-size: 27px;
   }
 }

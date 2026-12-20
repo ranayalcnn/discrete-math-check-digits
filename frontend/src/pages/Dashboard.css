@@ -1,20 +1,20 @@
-
 .dashboard-page {
-  --surface: #FFFFFF;
-  --page-bg: #FAF9FC;
-  --border-color: #EBE8F1;
-  --text-primary: #34324A;
-  --text-secondary: #89839B;
-  --accent: #8068BD;
-  --accent-soft: #F0EBFA;
+  --surface: #ffffff;
+  --page-bg: var(--color-background);
+  --border-color: var(--color-border);
+  --text-primary: var(--color-text);
+  --text-secondary: var(--color-muted);
+  --accent: var(--color-primary);
+  --accent-soft: var(--color-primary-light);
   --card-radius: 16px;
-  --card-shadow: 0 3px 14px rgba(48, 43, 69, 0.035);
+  --card-shadow: var(--shadow-card);
 
   width: 100%;
   min-width: 0;
-  padding: 27px 32px 24px;
+  padding: var(--page-padding);
   color: var(--text-primary);
   overflow-x: hidden;
+  animation: fadeUp 0.35s ease both;
 }
 
 .dashboard-page * {
@@ -25,7 +25,7 @@
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   gap: 18px;
-  margin-bottom: 29px;
+  margin-bottom: 25px;
   align-items: stretch;
 }
 
@@ -33,27 +33,21 @@
   display: flex;
   justify-content: space-between;
   gap: 15px;
+
   padding: 16px 0 5px;
+
   border-top: 1px solid var(--border-color);
-  color: #AAA5BC;
+  color: #aaa8b7;
   font-size: 10px;
 }
 
 @media (max-width: 1100px) {
-  .dashboard-page {
-    padding: 24px;
-  }
-
   .dashboard-main-grid {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 700px) {
-  .dashboard-page {
-    padding: 20px 15px;
-  }
-
   .dashboard-footer {
     flex-direction: column;
   }

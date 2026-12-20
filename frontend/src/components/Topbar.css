@@ -1,24 +1,31 @@
-
 .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+
   width: 100%;
   height: 68px;
   min-height: 68px;
+
   padding: 0 32px;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #FFFFFF;
-  border-bottom: 1px solid #EEEAF4;
-  box-sizing: border-box;
+
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--color-border);
+  backdrop-filter: blur(12px);
 }
 
 .breadcrumb {
-  color: #AAA5BC;
+  color: #a1a0b1;
   font-size: 12px;
+  font-weight: 500;
 }
 
 .breadcrumb strong {
-  color: #504B67;
+  color: var(--color-text);
   font-weight: 700;
 }
 
@@ -26,35 +33,42 @@
   display: flex;
   align-items: center;
   gap: 10px;
+
+  color: var(--color-muted);
   font-size: 11px;
-  color: #88839D;
 }
 
 .status-dot {
   width: 7px;
   height: 7px;
   flex-shrink: 0;
+
   border-radius: 50%;
-  background: #8ACDB4;
-  box-shadow: 0 0 0 4px #8ACDB422;
+  background: #69ad8b;
+  box-shadow: 0 0 0 4px #69ad8b20;
 }
 
 .top-avatar {
-  margin-left: 10px;
-  width: 32px;
-  height: 32px;
+  width: 33px;
+  height: 33px;
   flex-shrink: 0;
+
   display: grid;
   place-items: center;
-  border-radius: 50%;
-  background: #E7DEFE;
-  color: #8269C4;
+
+  margin-left: 9px;
+
+  border-radius: 11px;
+  background: #eeeafb;
+  color: var(--color-primary);
+
+  font-size: 12px;
   font-weight: 800;
 }
 
 @media (max-width: 600px) {
   .topbar {
-    padding: 0 18px;
+    padding: 0 16px;
   }
 }
 
