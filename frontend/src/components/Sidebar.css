@@ -1,16 +1,16 @@
 
 .sidebar {
-  width: 250px;
-  min-width: 250px;
-  max-width: 250px;
-  flex: 0 0 250px;
+  width: 245px;
+  min-width: 245px;
+  max-width: 245px;
+  flex: 0 0 245px;
   min-height: 100vh;
   padding: 27px 17px 18px;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  background: #F8F7FC;
-  border-right: 1px solid #ECE9F2;
+  background: #FFFFFF;
+  border-right: 1px solid #EBE8F1;
 }
 
 /* Brand */
@@ -18,38 +18,37 @@
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
   padding: 0 5px;
-  margin-bottom: 49px;
+  margin-bottom: 43px;
 }
 
 .brand-icon {
-  width: 46px;
-  height: 46px;
-  flex-shrink: 0;
+  width: 41px;
+  height: 41px;
   display: grid;
   place-items: center;
-  border-radius: 14px;
+  flex-shrink: 0;
+  border-radius: 12px;
   background: #8068BD;
   color: #FFFFFF;
   font-family: 'Outfit', sans-serif;
-  font-size: 27px;
+  font-size: 25px;
   font-weight: 700;
-  box-shadow: 0 5px 12px rgba(128, 104, 189, 0.2);
 }
 
 .brand-text h2 {
   margin: 0;
   color: #34324A;
   font-family: 'Outfit', sans-serif;
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 700;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.4px;
 }
 
 .brand-text span {
   display: block;
-  margin-top: 4px;
+  margin-top: 3px;
   color: #9690A6;
   font-size: 10px;
 }
@@ -57,49 +56,59 @@
 /* Navigation */
 
 .sidebar-section-label {
-  margin: 0 0 13px 12px;
+  margin: 0 0 12px 11px;
   color: #A29CB3;
   font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
 }
 
 .navigation {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 .nav-item {
-  position: relative;
   display: flex;
   align-items: center;
-  gap: 13px;
+  gap: 12px;
+  position: relative;
   width: 100%;
-  min-height: 45px;
-  padding: 11px 13px;
+  min-height: 43px;
+  padding: 10px 12px;
   border: 1px solid transparent;
-  border-radius: 11px;
+  border-radius: 9px;
   background: transparent;
   color: #817C94;
   text-align: left;
   font-family: inherit;
   font-size: 13px;
+  font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.18s ease;
 }
 
 .nav-item:hover {
-  background: #F0EDF7;
+  background: #F8F6FC;
   color: #8068BD;
 }
 
 .nav-item.active {
-  background: #FFFFFF;
-  border-color: #ECE7F5;
-  color: #8068BD;
+  background: #F1EDFA;
+  color: #765DB5;
   font-weight: 700;
-  box-shadow: 0 3px 10px rgba(48, 43, 69, 0.045);
+}
+
+.nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  bottom: 9px;
+  width: 3px;
+  border-radius: 0 4px 4px 0;
+  background: #8068BD;
 }
 
 .nav-icon {
@@ -108,21 +117,15 @@
   width: 21px;
   height: 21px;
   flex-shrink: 0;
-  font-size: 18px;
+  font-size: 17px;
+  color: inherit;
 }
 
 .nav-label {
   flex: 1;
 }
 
-.nav-indicator {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #9078CD;
-}
-
-/* Bottom section */
+/* Bottom */
 
 .sidebar-bottom {
   margin-top: auto;
@@ -131,25 +134,25 @@
 .project-card {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 14px 11px;
-  margin-bottom: 17px;
-  border: 1px solid #EAE5F3;
-  border-radius: 13px;
-  background: #FFFFFF;
+  gap: 10px;
+  padding: 12px 10px;
+  margin-bottom: 16px;
+  border: 1px solid #EEEAF4;
+  border-radius: 11px;
+  background: #FAF9FC;
 }
 
 .project-card-icon {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   flex-shrink: 0;
-  border-radius: 10px;
-  background: #EEE9F8;
+  border-radius: 9px;
+  background: #EEE8FA;
   color: #8068BD;
   font-family: 'Outfit', sans-serif;
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 700;
 }
 
@@ -161,7 +164,7 @@
 .project-card strong {
   color: #514B68;
   font-size: 10px;
-  line-height: 1.4;
+  font-weight: 700;
 }
 
 .project-card small {
@@ -177,19 +180,19 @@
   align-items: center;
   gap: 10px;
   padding: 14px 3px 0;
-  border-top: 1px solid #EAE6F0;
+  border-top: 1px solid #EEEAF4;
 }
 
 .avatar {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   flex-shrink: 0;
-  border-radius: 12px;
-  background: #EAE3F8;
+  border-radius: 10px;
+  background: #EEE8FA;
   color: #8068BD;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
 }
 
@@ -219,8 +222,7 @@
 
 .profile-menu {
   color: #AAA5BC;
-  font-size: 19px;
-  letter-spacing: 1px;
+  font-size: 18px;
 }
 
 @media (max-width: 700px) {
