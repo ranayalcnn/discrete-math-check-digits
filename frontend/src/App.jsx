@@ -9,6 +9,8 @@ import Dashboard from './pages/Dashboard'
 import Validator from './pages/Validator'
 import Generator from './pages/Generator'
 import Experiments from './pages/Experiments'
+import Dataset from './pages/Dataset'
+import CustomDigit from './pages/CustomDigit'
 
 function PlaceholderPage({ title }) {
   return (
@@ -51,10 +53,10 @@ function App() {
         return <Experiments />
 
       case 'Dataset':
-        return <PlaceholderPage title="Dataset" />
+        return <Dataset />
 
       case 'CustomDigit':
-        return <PlaceholderPage title="CustomDigit" />
+        return <CustomDigit />
 
       default:
         return <Dashboard setActivePage={setActivePage} />
