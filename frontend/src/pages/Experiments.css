@@ -1,0 +1,373 @@
+
+.experiments-page {
+  --text: #34324A;
+  --muted: #9690A9;
+  --border: #EBE8F1;
+  --purple: #8068BD;
+
+  width: 100%;
+  padding: 30px 32px;
+  color: var(--text);
+  animation: fadeUp 0.35s ease;
+}
+
+.experiments-page * {
+  box-sizing: border-box;
+}
+
+.experiments-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.experiments-header h1 {
+  margin: 8px 0;
+  font-family: 'Outfit', sans-serif;
+  font-size: 30px;
+  letter-spacing: -0.8px;
+}
+
+.experiments-header h1 span {
+  color: var(--purple);
+}
+
+.experiments-header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.experiment-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: white;
+  color: #77718C;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.experiment-status span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #78BD9B;
+}
+
+.experiment-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.experiment-stat {
+  position: relative;
+  min-width: 0;
+  padding: 19px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(48, 43, 69, 0.03);
+}
+
+.experiment-stat::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 17px;
+  bottom: 17px;
+  width: 3px;
+  border-radius: 0 4px 4px 0;
+  background: var(--accent);
+}
+
+.experiment-stat.purple { --accent: #A895D9; }
+.experiment-stat.green { --accent: #82BDA1; }
+.experiment-stat.blue { --accent: #8CB8D9; }
+.experiment-stat.peach { --accent: #D99B91; }
+
+.experiment-stat span,
+.experiment-stat strong,
+.experiment-stat small {
+  display: block;
+}
+
+.experiment-stat span {
+  color: #77718C;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.experiment-stat strong {
+  margin: 13px 0 4px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 29px;
+}
+
+.experiment-stat small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.experiment-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.experiment-card {
+  min-width: 0;
+  margin-bottom: 18px;
+  padding: 22px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  box-shadow: 0 3px 12px rgba(48, 43, 69, 0.03);
+}
+
+.experiment-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.experiment-card-heading h2 {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  font-size: 17px;
+}
+
+.experiment-card-heading p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.detection-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+.chart-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chart-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11px;
+}
+
+.chart-label span {
+  color: #625C75;
+  font-weight: 600;
+}
+
+.chart-label strong {
+  color: var(--purple);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-track {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #F0EDF5;
+}
+
+.chart-fill {
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #A895D9, #8068BD);
+  transition: width 0.5s ease;
+}
+
+.experiment-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.experiment-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.experiment-table th {
+  padding: 13px 12px;
+  background: #FAF9FC;
+  color: #89839B;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.experiment-table td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #F0EDF5;
+  color: #5C566F;
+  font-size: 11px;
+}
+
+.experiment-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.experiment-table td strong,
+.experiment-table td small {
+  display: block;
+}
+
+.experiment-table td strong {
+  color: #62518F;
+  font-size: 12px;
+}
+
+.experiment-table td small {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.number-cell {
+  font-family: monospace;
+  font-size: 12px !important;
+}
+
+.experiment-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.experiment-tabs button {
+  padding: 9px 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  color: #817B94;
+  font-size: 11px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.experiment-tabs button:hover {
+  border-color: #C9BCE8;
+}
+
+.experiment-tabs button.active {
+  border-color: #DED5F1;
+  background: #F1EDFA;
+  color: #765DB5;
+}
+
+.no-undetected {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 15px;
+  text-align: center;
+}
+
+.no-undetected span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: #EAF5EF;
+  color: #65A886;
+  font-size: 18px;
+}
+
+.no-undetected strong {
+  font-size: 12px;
+}
+
+.no-undetected p {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.experiment-error {
+  padding: 20px;
+  border: 1px solid #F0D5D5;
+  border-radius: 12px;
+  background: #FFF8F8;
+  color: #A34D4D;
+  font-size: 13px;
+}
+
+.experiment-error p {
+  margin-bottom: 0;
+  font-size: 11px;
+}
+
+.experiments-footer {
+  padding: 17px 0 5px;
+  border-top: 1px solid var(--border);
+  color: #AAA5BC;
+  font-size: 10px;
+}
+
+@media (max-width: 1100px) {
+  .experiment-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .experiment-charts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .experiments-page {
+    padding: 22px 15px;
+  }
+
+  .experiments-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .experiments-header h1 {
+    font-size: 25px;
+  }
+
+  .experiment-stats {
+    gap: 10px;
+  }
+
+  .experiment-stat {
+    padding: 15px;
+  }
+
+  .experiment-stat strong {
+    font-size: 24px;
+  }
+
+  .experiment-card {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .experiment-stats {
+    grid-template-columns: 1fr;
+  }
+}

@@ -82,3 +82,15 @@ export async function getCustomDigitStats() {
 
   return data
 }
+
+
+export async function getExperimentResults() {
+  const response = await fetch(`${API_BASE_URL}/experiments`)
+  const data = await response.json()
+
+  if (!response.ok) {
+    throw new Error(data.detail || 'Could not load experiment results')
+  }
+
+  return data
+}

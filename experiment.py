@@ -1,92 +1,113 @@
-"""P4 · The error experiment: which typing errors does each scheme detect?"""
 
-from __future__ import annotations
+"""P4 - Error detection experiments.
+
+This module generates typing errors and measures how many
+of them are detected by each check-digit validation scheme.
+"""
 
 
 def single_digit_errors(number: str) -> list[str]:
-    """Every number obtained by changing exactly one digit to a different digit.
+    """
+    Generate all possible single-digit substitutions.
 
-    For an IBAN change only the digits after the first four characters.
+    For IBAN, only digits after the first four characters
+    are modified.
+
+    For ISBN-10, X is also considered as a possible
+    replacement for the final check character.
     """
 
-    # 1. Create an empty list for generated errors
     errors = []
 
-    # 2. Determine where digit changes should start
+    # IBAN: keep country code and check digits unchanged.
     start = 4 if number[:2].isalpha() else 0
 
-    # 3. Loop through the characters of the number
     for i in range(start, len(number)):
 
-        # Skip letters in IBAN numbers
-        if not number[i].isdigit():
+        original = number[i]
+
+        if not original.isdigit():
             continue
 
-        # 4. Try all possible replacement digits (0-9)
-        for digit in "0123456789":
+        # ISBN-10: the final check character may also be X.
+        if len(number) == 10 and i == 9:
+            possible_digits = "0123456789X"
+        else:
+            possible_digits = "0123456789"
 
-            # 5. Skip the original digit
-            if digit != number[i]:
+        for digit in possible_digits:
 
-                # 6. Create a new number with the changed digit
-                new_number = number[:i] + digit + number[i + 1:]
+            if digit == original:
+                continue
 
-                # 7. Add the new number to the errors list
-                errors.append(new_number)
+            changed = number[:i] + digit + number[i + 1:]
+            errors.append(changed)
 
-    # 8. Return all generated errors
     return errors
 
 
 def adjacent_swaps(number: str) -> list[str]:
+    """
+    Generate all swaps between adjacent, different digits.
+
+    For IBAN, only the BBAN part after the first four
+    characters is considered.
+    """
+
     errors = []
 
-    # For IBAN, test only the BBAN portion
     start = 4 if number[:2].isalpha() else 0
 
     for i in range(start, len(number) - 1):
+
+        first = number[i]
+        second = number[i + 1]
+
         if (
-            "0" <= number[i] <= "9"
-            and "0" <= number[i + 1] <= "9"
-            and number[i] != number[i + 1]
+            first.isdigit()
+            and second.isdigit()
+            and first != second
         ):
-            new_number = (
+
+            changed = (
                 number[:i]
-                + number[i + 1]
-                + number[i]
+                + second
+                + first
                 + number[i + 2:]
             )
-            errors.append(new_number)
+
+            errors.append(changed)
 
     return errors
 
 
+def detection_rate(
+    valid_numbers: list[str],
+    is_valid,
+    make_errors
+) -> tuple[int, int]:
+    """
+    Calculate the number of detected errors and total
+    generated errors.
 
-def detection_rate(valid_numbers: list[str], is_valid, make_errors) -> tuple[int, int]:
-    """Apply make_errors to every valid number; return (errors detected, errors tried).
-
-    An error is detected when is_valid(changed number) is False.
+    An error is detected if the validator rejects
+    the modified number.
     """
 
-    # 1. Initialize the counters
     detected = 0
     tried = 0
 
-    # 2. Loop through all valid numbers
     for number in valid_numbers:
 
-        # 3. Generate errors for the current number
         errors = make_errors(number)
 
-        # 4. Check each generated error
         for error in errors:
+
             tried += 1
 
-            # 5. Check whether the validation function detects the error
             if not is_valid(error):
                 detected += 1
 
-    # 6. Return detected errors and total errors
     return detected, tried
 
 
@@ -96,29 +117,35 @@ def undetected_examples(
     make_errors,
     limit: int = 5
 ) -> list[tuple[str, str]]:
-    """Some (original, changed) pairs that the scheme does NOT detect."""
+    """
+    Return examples of errors that remain valid.
 
-    # 1. Create an empty list for undetected examples
+    Each result contains:
+    (original_number, modified_number)
+    """
+
     examples = []
 
-    # 2. Loop through all valid original numbers
     for number in valid_numbers:
 
-        # 3. Generate possible errors
         errors = make_errors(number)
 
-        # 4. Check each generated error
         for error in errors:
 
-            # 5. Check whether the error is still considered valid
             if is_valid(error):
 
-                # 6. Store the original and changed numbers
                 examples.append((number, error))
 
-                # 7. Stop when the requested limit is reached
                 if len(examples) >= limit:
                     return examples
 
-    # 8. Return the undetected examples
     return examples
+
+
+def calculate_percentage(detected: int, tried: int) -> float:
+    """Calculate detection percentage safely."""
+
+    if tried == 0:
+        return 0.0
+
+    return (detected / tried) * 100

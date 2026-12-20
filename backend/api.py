@@ -15,6 +15,7 @@ DATASET_PATH = PROJECT_ROOT / "data" / "numbers.txt"
 CUSTOM_DATASET_PATH = PROJECT_ROOT / "data" / "customdigit_numbers.txt"
 
 import checkdigits
+import experiment
 
 
 app = FastAPI(
@@ -286,4 +287,163 @@ def generate_number(request: GenerationRequest):
     return {
         "algorithm": algorithm,
         "generated_number": result
+    }
+
+
+@app.get("/api/experiments")
+def get_experiment_results():
+    if not DATASET_PATH.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="Main dataset file not found."
+        )
+
+    grouped_numbers = {}
+
+    try:
+        with open(DATASET_PATH, "r", encoding="utf-8") as file:
+            for line in file:
+                line = line.strip()
+
+                if not line or line.startswith("#"):
+                    continue
+
+                parts = line.split(maxsplit=1)
+
+                if len(parts) != 2:
+                    continue
+
+                algorithm, number = parts
+                algorithm = algorithm.upper()
+
+                if algorithm not in checkdigits.VALIDATORS:
+                    continue
+
+                validator = checkdigits.VALIDATORS[algorithm]
+
+                if validator(number):
+                    grouped_numbers.setdefault(
+                        algorithm, []
+                    ).append(number)
+
+    except OSError:
+        raise HTTPException(
+            status_code=500,
+            detail="Could not read dataset."
+        )
+
+    results = []
+
+    for algorithm, numbers in grouped_numbers.items():
+        validator = checkdigits.VALIDATORS[algorithm]
+
+        single_detected, single_total = experiment.detection_rate(
+            numbers,
+            validator,
+            experiment.single_digit_errors
+        )
+
+        swap_detected, swap_total = experiment.detection_rate(
+            numbers,
+            validator,
+            experiment.adjacent_swaps
+        )
+
+        single_examples = experiment.undetected_examples(
+            numbers,
+            validator,
+            experiment.single_digit_errors,
+            limit=5
+        )
+
+        swap_examples = experiment.undetected_examples(
+            numbers,
+            validator,
+            experiment.adjacent_swaps,
+            limit=5
+        )
+
+        single_rate = (
+            single_detected / single_total * 100
+            if single_total else 0
+        )
+
+        swap_rate = (
+            swap_detected / swap_total * 100
+            if swap_total else 0
+        )
+
+        results.append({
+            "algorithm": algorithm,
+            "name": ALGORITHMS.get(algorithm, algorithm),
+            "valid_numbers": len(numbers),
+            "single_digit": {
+                "detected": single_detected,
+                "total": single_total,
+                "rate": round(single_rate, 2),
+                "undetected_examples": [
+                    {
+                        "original": original,
+                        "modified": modified
+                    }
+                    for original, modified in single_examples
+                ]
+            },
+            "adjacent_swap": {
+                "detected": swap_detected,
+                "total": swap_total,
+                "rate": round(swap_rate, 2),
+                "undetected_examples": [
+                    {
+                        "original": original,
+                        "modified": modified
+                    }
+                    for original, modified in swap_examples
+                ]
+            }
+        })
+
+    single_detected = sum(
+        item["single_digit"]["detected"] for item in results
+    )
+    single_total = sum(
+        item["single_digit"]["total"] for item in results
+    )
+
+    swap_detected = sum(
+        item["adjacent_swap"]["detected"] for item in results
+    )
+    swap_total = sum(
+        item["adjacent_swap"]["total"] for item in results
+    )
+
+    total_detected = single_detected + swap_detected
+    total_errors = single_total + swap_total
+
+    return {
+        "summary": {
+            "algorithms": len(results),
+            "single_digit": {
+                "detected": single_detected,
+                "total": single_total,
+                "rate": round(
+                    single_detected / single_total * 100, 2
+                ) if single_total else 0
+            },
+            "adjacent_swap": {
+                "detected": swap_detected,
+                "total": swap_total,
+                "rate": round(
+                    swap_detected / swap_total * 100, 2
+                ) if swap_total else 0
+            },
+            "overall": {
+                "detected": total_detected,
+                "total": total_errors,
+                "rate": round(
+                    total_detected / total_errors * 100, 2
+                ) if total_errors else 0
+            }
+        },
+        "results": results
     }

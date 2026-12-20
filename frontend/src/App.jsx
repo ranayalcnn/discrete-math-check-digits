@@ -1,4 +1,3 @@
-
 import { useState } from 'react'
 
 import './App.css'
@@ -9,6 +8,7 @@ import MainLayout from './layouts/MainLayout'
 import Dashboard from './pages/Dashboard'
 import Validator from './pages/Validator'
 import Generator from './pages/Generator'
+import Experiments from './pages/Experiments'
 
 function PlaceholderPage({ title }) {
   return (
@@ -48,7 +48,7 @@ function App() {
         return <Generator />
 
       case 'Experiments':
-        return <PlaceholderPage title="Experiments" />
+        return <Experiments />
 
       case 'Dataset':
         return <PlaceholderPage title="Dataset" />
