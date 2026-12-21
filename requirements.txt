@@ -1,3 +1,7 @@
-# Python 3.11 or newer. The solution itself may use only the standard library and matplotlib.
+# Python 3.11 or newer
+
+# Runtime dependency
 matplotlib
+
+# Testing dependency
 pytest
