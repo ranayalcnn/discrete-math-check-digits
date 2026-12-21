@@ -1,16 +1,10 @@
-
 import './StatsSection.css'
 import StatCard from './StatCard'
 
-function StatsSection({
-  mainStats,
-  customDigitStats,
-  loading,
-}) {
+function StatsSection({ mainStats, customDigitStats, loading }) {
   const validPercentage = mainStats?.total
     ? Math.round((mainStats.valid / mainStats.total) * 100)
     : 0
-
   const invalidPercentage = mainStats?.total
     ? Math.round((mainStats.invalid / mainStats.total) * 100)
     : 0
@@ -18,32 +12,32 @@ function StatsSection({
   const stats = [
     {
       title: 'Total Numbers',
-      value: loading ? '...' : mainStats?.total ?? 0,
+      value: loading ? '—' : mainStats?.total ?? 0,
       description: 'Records in main dataset',
       color: 'lavender',
     },
     {
       title: 'Valid Numbers',
-      value: loading ? '...' : mainStats?.valid ?? 0,
+      value: loading ? '—' : mainStats?.valid ?? 0,
       description: `${validPercentage}% of main dataset`,
       color: 'mint',
     },
     {
       title: 'Invalid Numbers',
-      value: loading ? '...' : mainStats?.invalid ?? 0,
+      value: loading ? '—' : mainStats?.invalid ?? 0,
       description: `${invalidPercentage}% of main dataset`,
       color: 'peach',
     },
     {
       title: 'CustomDigit Records',
-      value: loading ? '...' : customDigitStats?.total ?? 0,
+      value: loading ? '—' : customDigitStats?.total ?? 0,
       description: 'Records in separate dataset',
       color: 'blue',
     },
     {
       title: 'Algorithms',
-      value: loading ? '...' : (mainStats?.algorithms ?? 0) + 1,
-      description: '5 main + CustomDigit',
+      value: loading ? '—' : (mainStats?.algorithms ?? 0) + 1,
+      description: 'Main schemes and CustomDigit',
       color: 'lavender',
     },
   ]
@@ -55,17 +49,11 @@ function StatsSection({
           <span className="eyebrow">OVERVIEW</span>
           <h2>Project statistics</h2>
         </div>
-
-        <span className="section-note">Dataset summary</span>
+        <span className="section-note">Live dataset summary</span>
       </div>
-
       <div className="dashboard-stats">
         {stats.map((stat, index) => (
-          <StatCard
-            key={stat.title}
-            {...stat}
-            delay={`delay-${index + 1}`}
-          />
+          <StatCard key={stat.title} {...stat} delay={`delay-${index + 1}`} />
         ))}
       </div>
     </section>
