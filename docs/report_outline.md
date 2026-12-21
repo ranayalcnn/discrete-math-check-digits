@@ -4,7 +4,7 @@
 **Project:** P4 – Check Digits  
 **Project Type:** Individual Project  
 **Dataset:** P4A  
-**Programming Language:** Python 3.12
+**Programming Language:** Python 3.14.0
 
 ## 1. Introduction
 
@@ -13,6 +13,8 @@ Check digits are mathematical values added to identification numbers to help det
 The purpose of this project is to develop a Python application that validates identification numbers using five check-digit schemes: ISBN-10, UPC-A, Luhn, Turkish Identity Number (TCKN), and IBAN. The application also implements check-digit generation functions and processes the assigned P4A dataset.
 
 In addition to validation, the project investigates error-detection capabilities. Two types of errors are generated: changing one digit to another digit and swapping two adjacent different digits. The results are used to compare the practical behavior of the schemes with their mathematical properties.
+
+An additional CustomDigit algorithm was also developed to explore a check-digit method based on weighted sums and modulo 11 arithmetic.
 
 ## 2. Mathematical Background
 
@@ -82,6 +84,24 @@ N \equiv 1 \pmod{97}.
 
 For check-digit generation, the BBAN is followed by the country code and `00`. The remainder modulo 97 is calculated, and the check digits are obtained by subtracting that remainder from 98.
 
+### 2.6 CustomDigit
+
+CustomDigit is an additional check-digit algorithm developed for this project. It uses a nine-digit body and one check symbol.
+
+The algorithm applies alternating weights of 1 and 2 to the digits of the body. Let \(d_1,\ldots,d_9\) represent the nine digits. The weighted sum is
+
+\[
+S = d_1 + 2d_2 + d_3 + 2d_4 + \cdots + d_9.
+\]
+
+The check value is calculated using modulo 11:
+
+\[
+c = (-6S)\bmod 11.
+\]
+
+If the resulting value is 10, it is represented by `X`; otherwise, the corresponding decimal digit is used. The resulting ten-character number is validated by recalculating and comparing the check symbol.
+
 ## 3. Design and Implementation
 
 The project is implemented in Python and separates validation, error generation, and experiment calculations into functions.
@@ -95,7 +115,7 @@ The project is implemented in Python and separates validation, error generation,
 
 ### 3.2 Main Functions
 
-The `checkdigits.py` module contains the validators and check-digit generators for the five schemes. Each scheme has a validation function and a corresponding generation function.
+The `checkdigits.py` module contains the validators and check-digit generators for the five standard schemes, together with the additional CustomDigit functions.
 
 The `experiment.py` module contains four main functions:
 
@@ -104,7 +124,31 @@ The `experiment.py` module contains four main functions:
 - `detection_rate(valid_numbers, is_valid, make_errors)`: counts generated errors and determines how many are rejected by the validator.
 - `undetected_examples(valid_numbers, is_valid, make_errors)`: returns examples of modified numbers that are still accepted as valid.
 
+The `main.py` module reads the assigned dataset, validates its records, and runs the error-detection experiments.
+
+The `customdigit_experiment.py` module performs separate error-detection experiments for CustomDigit. The `generate_customdigit_data.py` module generates valid CustomDigit records for this experiment.
+
 The experiment functions use the same validators as the main application. This keeps the error-detection experiments consistent with the implemented validation rules.
+
+### 3.3 Testing
+
+The project includes automated tests in `tests/test_checkdigits.py`.
+
+The tests cover:
+
+- ISBN-10 validation and check-digit generation.
+- UPC-A validation and check-digit generation.
+- Luhn validation and check-digit generation.
+- TCKN validation and number completion.
+- IBAN validation and check-digit generation.
+- CustomDigit generation and validation.
+- CustomDigit single-digit substitutions.
+- CustomDigit adjacent swaps.
+- CustomDigit check-digit errors.
+
+The latest verified test execution completed successfully:
+
+**9 tests passed.**
 
 ## 4. Results on Your Data
 
@@ -121,24 +165,22 @@ The assigned P4A dataset contained 40 records: eight records for each of the fiv
 
 The application classified 26 records as valid and 14 as invalid. Therefore, 65% of the assigned records passed validation.
 
-The implementation was also tested using known examples for all five schemes. The test suite completed successfully:
-
-**5 tests passed.**
+The CustomDigit algorithm was evaluated separately using its generated dataset and is not included in the 40-record P4A dataset results.
 
 ## 5. Theory Checks and Experiments
 
-Two controlled experiments were performed using only records that passed the corresponding validator. The first experiment changed one digit at a time to each of the other nine possible digits. The second experiment swapped adjacent, different digits. Each modified number was checked again. An error was counted as detected when the validator rejected the modified number.
+Two controlled experiments were performed using only records that passed the corresponding validator. The first experiment changed one digit at a time to each of the other possible digits. The second experiment swapped adjacent, different digits. Each modified number was checked again. An error was counted as detected when the validator rejected the modified number.
 
 ### 5.1 Single-Digit Error Detection
 
 | Scheme | Detected errors | Tried errors | Detection rate |
 |---|---:|---:|---:|
-| ISBN-10 | 441 | 441 | 100% |
+| ISBN-10 | 445 | 445 | 100% |
 | UPC-A | 648 | 648 | 100% |
 | Luhn | 720 | 720 | 100% |
 | TCKN | 495 | 495 | 100% |
 | IBAN | 954 | 954 | 100% |
-| **Total** | **3,258** | **3,258** | **100%** |
+| **Total** | **3,262** | **3,262** | **100%** |
 
 All five schemes detected every single-digit substitution generated from the valid records. This agrees with the expected single-error detection behavior of these check-digit methods.
 
@@ -150,8 +192,8 @@ All five schemes detected every single-digit substitution generated from the val
 | UPC-A | 51 | 61 | 83.61% |
 | Luhn | 62 | 63 | 98.41% |
 | TCKN | 42 | 46 | 91.30% |
-| IBAN | 100 | 100 | 100% |
-| **Total** | **296** | **311** | **95.18%** |
+| IBAN | 91 | 91 | 100% |
+| **Total** | **287** | **302** | **95.03%** |
 
 The results show that adjacent-swap detection differs between schemes.
 
@@ -171,17 +213,37 @@ TCKN missed four adjacent swaps. Its check digits depend on weighted sums and mo
 
 The experiments confirm that a high single-digit detection rate does not necessarily mean that a scheme detects every type of typing error. The mathematical structure of each checksum determines which transformations change the final check condition.
 
-The overall adjacent-swap detection rate was 95.18% for the tested records. This is an experimental measurement on the P4A dataset, not a universal probability for all possible identification numbers.
+The overall adjacent-swap detection rate was **95.03%** for the tested records. This is an experimental measurement on the P4A dataset, not a universal probability for all possible identification numbers.
+
+### 5.4 CustomDigit Experiment
+
+CustomDigit was evaluated separately using the generated dataset stored in `data/customdigit_numbers.txt`.
+
+The dataset generation script creates 100 valid records using a fixed random seed. The separate experiment evaluates single-digit substitutions and adjacent-digit swaps using the same error-generation and detection-rate functions used by the standard schemes.
+
+These results are considered separately from the P4A dataset experiments because CustomDigit is an additional algorithm and is not one of the five assigned identification-number schemes.
 
 ## 6. Extensions
 
-No optional extension was implemented. The project was conducted individually under the instructor-approved individual project arrangement, so the core project tasks were prioritized.
+In addition to the five required check-digit schemes, an independently developed CustomDigit algorithm was implemented.
+
+The extension includes:
+
+- A check-digit generation function.
+- A validation function.
+- A script for generating a separate dataset of valid CustomDigit records.
+- A separate experiment for single-digit substitutions and adjacent swaps.
+- Automated tests covering generation, validation, and error detection.
+
+The CustomDigit implementation provides an additional opportunity to apply weighted sums and modular arithmetic to a check-digit system.
 
 ## 7. Conclusion
 
 This project implemented five check-digit validation and generation schemes using Python. The application processed the assigned P4A dataset, classified its records, and performed systematic error-detection experiments.
 
-All five schemes detected every single-digit substitution generated in the experiments. However, their adjacent-swap detection rates differed. ISBN-10 and IBAN detected all tested swaps, while UPC-A, Luhn, and TCKN had some undetected cases. These results demonstrate how modular arithmetic and weighted sums influence the error-detection capabilities of check-digit systems.
+All five standard schemes detected every single-digit substitution generated in the experiments. However, their adjacent-swap detection rates differed. ISBN-10 and IBAN detected all tested swaps, while UPC-A, Luhn, and TCKN had some undetected cases. These results demonstrate how modular arithmetic and weighted sums influence the error-detection capabilities of check-digit systems.
+
+An additional CustomDigit algorithm was also developed and evaluated separately. The project included automated tests for the standard algorithms and the additional implementation, with nine tests passing in the latest verified test run.
 
 The project provided practical experience in translating mathematical definitions into algorithms, designing test cases, processing structured input data, and interpreting experimental results. It also showed that passing unit tests and detecting common errors do not eliminate every possible limitation of a validation scheme.
 
@@ -192,4 +254,3 @@ The project provided practical experience in translating mathematical definition
 3. ISO 7064:2003. *Information technology — Security techniques — Check character systems*.
 4. GS1. *GS1 General Specifications* — UPC-A check-digit calculation.
 5. International ISBN Agency. *ISBN Users' Manual* — ISBN-10 check-digit method.
-
