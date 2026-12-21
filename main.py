@@ -1,4 +1,3 @@
-
 import argparse
 from pathlib import Path
 import checkdigits as cd
@@ -47,7 +46,7 @@ def run_experiments(rows):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data", default="data_sample")
+    parser.add_argument("--data", default="data")
     data = Path(parser.parse_args().data)
 
     rows = read_numbers(data)
