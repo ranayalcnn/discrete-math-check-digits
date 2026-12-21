@@ -11,7 +11,7 @@ CheckMate is a check-digit validation and generation application developed for t
 
 The project implements mathematical check-digit schemes used in identification numbers and investigates their ability to detect common typing errors.
 
-The main Python application supports five check-digit schemes:
+The main Python application supports five standard check-digit schemes:
 
 - ISBN-10
 - UPC-A
@@ -21,9 +21,9 @@ The main Python application supports five check-digit schemes:
 
 For each scheme, the application provides validation and check-digit generation functions. It also processes the assigned dataset and performs experiments involving single-digit substitutions and adjacent-digit swaps.
 
-An additional CustomDigit scheme is implemented to explore a custom check-digit method based on weighted sums and modulo 11 arithmetic.
+In addition to the five standard schemes, the project includes an independently developed CustomDigit algorithm based on weighted sums and modulo 11 arithmetic.
 
-The repository also includes a FastAPI backend and a React-based web interface for interacting with the implemented algorithms.
+The repository also provides a FastAPI backend and a React-based web interface for interacting with the implemented algorithms.
 
 ## 2. Features
 
@@ -32,10 +32,10 @@ The repository also includes a FastAPI backend and a React-based web interface f
 - Process the assigned dataset and classify records as valid or invalid.
 - Generate single-digit substitution errors.
 - Generate adjacent-digit swap errors.
-- Calculate error detection rates.
-- Display examples of undetected errors.
-- Explore the CustomDigit algorithm through validation, generation, and a separate experiment.
-- Access the algorithms through a web interface.
+- Calculate error-detection rates.
+- Identify examples of undetected errors.
+- Explore the CustomDigit algorithm through validation, generation, and separate experiments.
+- Access validation, generation, dataset statistics, and experimental results through a web interface.
 
 ## 3. Mathematical Background
 
@@ -59,14 +59,14 @@ An error is considered detected when the corresponding validator rejects the mod
 
 ## 4. Technologies
 
-### Main Python application
+### Main Python Application
 
 - Python 3.11+
 - Python Standard Library
-- pytest for testing
-- matplotlib for plotting experimental results
+- pytest
+- matplotlib
 
-### Additional web application
+### Additional Web Application
 
 - React
 - Vite
@@ -89,7 +89,12 @@ discrete-math-check-digits/
 │   └── README.txt
 │
 ├── data_sample/
-│   └── Sample dataset files
+│   ├── P4A.zip
+│   ├── P4B.zip
+│   ├── P4C.zip
+│   ├── P4D.zip
+│   ├── P4E.zip
+│   └── P4F.zip
 │
 ├── docs/
 │   ├── ai_use_declaration.md
@@ -125,53 +130,55 @@ discrete-math-check-digits/
 └── README.md
 ```
 
-### Main files and their responsibilities
+### Main Files and Their Responsibilities
 
 | File | Description |
 |---|---|
 | `checkdigits.py` | Implements validation and check-digit generation functions for all supported schemes. |
-| `experiment.py` | Generates typing errors, calculates detection rates, and finds undetected examples. |
+| `experiment.py` | Generates typing errors, calculates detection rates, and identifies undetected examples. |
 | `main.py` | Runs the main validation and error-detection experiments on the assigned dataset. |
 | `customdigit_experiment.py` | Runs error-detection experiments specifically for CustomDigit. |
 | `generate_customdigit_data.py` | Generates valid CustomDigit records for the custom dataset. |
 | `backend/api.py` | Provides API endpoints for validation, generation, dataset statistics, and experiments. |
 | `tests/test_checkdigits.py` | Contains tests for the check-digit functions. |
 | `tests/conftest.py` | Provides shared test configuration and fixtures. |
-| `requirements.txt` | Lists the Python dependencies for the main application and tests. |
+| `requirements.txt` | Lists Python dependencies for the main application and tests. |
 | `data/numbers.txt` | Contains the assigned P4 dataset. |
 | `data/customdigit_numbers.txt` | Contains generated CustomDigit records. |
 
+### Frontend Structure
+
 The `frontend/src` directory contains the React application:
 
-- `components/`: Shared interface components such as the Sidebar and Topbar.
+- `components/`: Shared interface components, including Sidebar and Topbar.
 - `layouts/`: Main application layout.
 - `pages/`: Dashboard, Validator, Generator, Experiments, Dataset, and CustomDigit pages.
 - `services/api.js`: Functions used to communicate with the backend API.
-- `styles/`: Shared interface styles and animations.
+- `styles/`: Shared styles and animations.
 
-The `docs/` directory contains project documentation and submission-related forms.
+The `docs/` directory contains project documentation and submission-related files.
 
 ## 6. Installation and Setup
 
 ### Requirements
 
-- Python 3.11 or newer
-- Node.js and npm (only for the web interface)
+- Python 3.11 or newer (tested with Python 3.14.0)
+- Node.js and npm (for the web interface)
 
-### Step 1: Clone the repository
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/ranayalcnn/discrete-math-check-digits.git
 cd discrete-math-check-digits
 ```
 
-### Step 2: Create a virtual environment
+### Step 2: Create a Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-Activate it:
+Activate the environment.
 
 **Windows PowerShell:**
 
@@ -185,25 +192,26 @@ Activate it:
 source .venv/bin/activate
 ```
 
-### Step 3: Install Python dependencies
+### Step 3: Install Python Dependencies
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-### Step 4: Prepare the dataset
+### Step 4: Prepare the Dataset
 
-Place the assigned dataset file `numbers.txt` inside the `data/` directory.
+The assigned dataset is stored in the `data/` directory.
 
 The expected structure is:
 
 ```text
 data/
 ├── numbers.txt
-└── customdigit_numbers.txt
+├── customdigit_numbers.txt
+└── README.txt
 ```
 
-The assigned dataset must be used for the final validation and experimental results.
+The main application uses `numbers.txt` for validation and error-detection experiments. The assigned dataset should be used when producing the final project results.
 
 ## 7. Running the Main Application
 
@@ -216,7 +224,7 @@ python main.py --data data
 This command:
 
 1. Reads the assigned dataset.
-2. Validates every record using its corresponding check-digit algorithm.
+2. Validates each record using its corresponding check-digit algorithm.
 3. Displays valid and invalid records.
 4. Generates single-digit substitution errors.
 5. Generates adjacent-digit swap errors.
@@ -224,35 +232,58 @@ This command:
 
 The `--data` argument specifies the directory containing `numbers.txt`.
 
-To run the tests:
+### Running the Tests
+
+Run the test suite with:
 
 ```bash
-python -m pytest
+python -m pytest -v
 ```
+
+The test suite covers the five standard check-digit schemes and additional CustomDigit functionality.
+
+**Latest verified test result:**
+
+```text
+9 passed
+```
+
+The tests were successfully executed using Python 3.14.0 and pytest 9.2.0.
 
 ## 8. Running the CustomDigit Experiment
 
-To generate the CustomDigit dataset:
+The CustomDigit algorithm is an additional scheme developed for the project.
+
+### Generate the CustomDigit Dataset
 
 ```bash
 python generate_customdigit_data.py
 ```
 
-This creates 100 valid CustomDigit records using a fixed random seed.
+This script generates 100 valid CustomDigit records using a fixed random seed and saves them to:
 
-To run the CustomDigit error-detection experiment:
+```text
+data/customdigit_numbers.txt
+```
+
+### Run the CustomDigit Experiment
 
 ```bash
 python customdigit_experiment.py
 ```
 
-The experiment reports the number and percentage of detected single-digit substitutions and adjacent swaps.
+The experiment evaluates the detection of:
+
+- Single-digit substitutions.
+- Adjacent-digit swaps.
+
+The results include the number of detected errors, total generated errors, and the corresponding detection rates.
 
 ## 9. Running the Web Application
 
-The web interface is an additional way to interact with the project.
+The web interface provides an additional way to interact with the project's algorithms and datasets.
 
-### Backend
+### Backend Setup
 
 Install the additional web dependencies:
 
@@ -260,7 +291,7 @@ Install the additional web dependencies:
 python -m pip install fastapi uvicorn
 ```
 
-Start the API from the project root:
+Start the API from the project root directory:
 
 ```bash
 python -m uvicorn backend.api:app --reload
@@ -272,15 +303,15 @@ The API is available at:
 http://127.0.0.1:8000
 ```
 
-API documentation:
+Interactive API documentation:
 
 ```text
 http://127.0.0.1:8000/docs
 ```
 
-### Frontend
+### Frontend Setup
 
-Open a second terminal:
+Open a second terminal and navigate to the frontend directory:
 
 ```bash
 cd frontend
@@ -296,11 +327,11 @@ http://localhost:5173
 
 ## 10. Testing and Experimental Analysis
 
-The project includes tests for the core check-digit functions.
+The project evaluates the error-detection capabilities of check-digit schemes using controlled experiments.
 
-The experimental analysis uses valid records from the dataset as starting points. It applies generated typing errors and checks whether the corresponding validation functions reject them.
+The experiments start with numbers accepted by the corresponding validators. Generated errors are then introduced, and each modified number is validated again.
 
-The results are measured using:
+The detection rate is calculated as:
 
 \[
 \text{Detection Rate} =
@@ -308,11 +339,14 @@ The results are measured using:
 \times 100
 \]
 
+The assigned dataset contains 40 records, with eight records for each of the five standard schemes.
+
+The latest verified execution completed validation and both error-detection experiments for all five schemes.
+
 The experimental results are specific to the tested dataset and generated error cases. They should not be interpreted as universal guarantees for every possible identification number.
 
 ## 11. Repository
 
-GitHub repository:
+**GitHub Repository:**
 
 https://github.com/ranayalcnn/discrete-math-check-digits
-
