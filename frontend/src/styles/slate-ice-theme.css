@@ -1,0 +1,195 @@
+/*
+ * CheckMate — Slate & Ice theme
+ * This file is imported last in App.jsx so it can replace old hard-coded
+ * lavender, purple and peach accents without changing the page layouts.
+ */
+
+:root {
+  --color-primary: #526F85;
+  --color-primary-dark: #405B70;
+  --color-primary-light: #E5EDF2;
+  --color-blue: #7893A8;
+  --color-green: #5E8C79;
+  --color-red: #B66F73;
+  --color-orange: #7893A8;
+  --color-text: #293746;
+  --color-muted: #71808C;
+  --color-border: #DCE4E9;
+  --color-background: #F4F7F9;
+  --surface: #FFFFFF;
+  --surface-soft: #EDF2F5;
+  --border-color: #DCE4E9;
+  --text-primary: #293746;
+  --text-secondary: #71808C;
+  --accent: #526F85;
+  --accent-soft: #E5EDF2;
+}
+
+body, .app-container { background: var(--color-background) !important; color: var(--color-text); }
+.sidebar, .topbar, .dashboard-panel, .stat-card,
+.validator-card, .validator-info-card, .validator-algorithms-card,
+.generator-card, .generator-side-card, .experiment-card,
+.dataset-card, .dataset-stat, .cd-header, .cd-intro, .cd-tool-card,
+.cd-formula-card, .cd-experiment {
+  background-color: #FFFFFF !important;
+  border-color: var(--color-border) !important;
+}
+
+/* Shared headings, controls and focus states */
+.eyebrow, .validator-section-label, .cd-eyebrow, .cd-section-label,
+.cd-eyebrow, .record-count, .selected-algorithm-length,
+.algorithm-detail-box span, .side-card-footer span {
+  color: var(--color-primary) !important;
+}
+
+input, select, textarea,
+.validator-form input, .validator-form select,
+.generator-card input, .generator-card select,
+.cd-tool-card input, .dataset-filters input, .dataset-filters select {
+  background-color: #F7F9FA !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-text) !important;
+}
+
+input:focus, select:focus, textarea:focus,
+.validator-form input:focus, .validator-form select:focus,
+.generator-card input:focus, .generator-card select:focus,
+.cd-tool-card input:focus, .dataset-filters input:focus, .dataset-filters select:focus {
+  border-color: #91AABD !important;
+  box-shadow: 0 0 0 3px rgba(82, 111, 133, 0.10) !important;
+}
+
+input::placeholder, textarea::placeholder,
+.validator-form input::placeholder, .dataset-filters input::placeholder {
+  color: #97A4AD !important;
+}
+
+.validate-button, .generate-button, .cd-tool-card form > button {
+  background: var(--color-primary) !important;
+  color: #FFFFFF !important;
+}
+.validate-button:hover:not(:disabled), .generate-button:hover:not(:disabled),
+.cd-tool-card form > button:hover:not(:disabled) {
+  background: var(--color-primary-dark) !important;
+}
+
+/* Sidebar and top navigation */
+.sidebar { background: #FFFFFF !important; border-right-color: var(--color-border) !important; }
+.nav-item { color: #71808C !important; }
+.nav-item:hover { background: #F1F5F7 !important; color: var(--color-primary) !important; }
+.nav-item.active { background: var(--color-primary-light) !important; color: var(--color-primary-dark) !important; }
+.nav-item.active::before, .brand-icon { background: var(--color-primary) !important; }
+.sidebar-section-label, .breadcrumb, .profile-menu { color: #91A0AA !important; }
+.project-card { background: #F7F9FA !important; border-color: var(--color-border) !important; }
+.project-card-icon, .avatar, .top-avatar { background: #E5EDF2 !important; color: var(--color-primary-dark) !important; }
+.project-card strong, .profile strong { color: #405361 !important; }
+.topbar { background: rgba(255,255,255,0.96) !important; border-bottom-color: var(--color-border) !important; }
+
+/* Dashboard hero */
+.dashboard-hero {
+  border-color: #DCE5EB !important;
+  background: linear-gradient(112deg, #E7EEF3 0%, #F2F6F8 58%, #EAF0F4 100%) !important;
+}
+.dashboard-hero h1 { color: #293746 !important; }
+.dashboard-hero h1 span { color: #526F85 !important; }
+.dashboard-hero p, .hero-side-caption, .hero-side p { color: #60717E !important; }
+.hero-meta, .hero-side-label { color: #526F85 !important; }
+.hero-meta-divider, .hero-side-rule, .hero-side { border-color: #D3DEE5 !important; background-color: transparent; }
+.hero-side strong { color: #405B70 !important; }
+
+/* Dashboard cards and category accents — all cool-toned */
+.stat-lavender { --stat-accent: #526F85 !important; }
+.stat-blue { --stat-accent: #7893A8 !important; }
+.stat-peach { --stat-accent: #9AAAB4 !important; }
+.stat-mint { --stat-accent: #6E927F !important; }
+.stat-title, .stat-description, .section-note { color: #71808C !important; }
+.indicator-lavender { background: #526F85 !important; }
+.indicator-blue { background: #7893A8 !important; }
+.indicator-mint { background: #6E927F !important; }
+.indicator-peach { background: #9AAAB4 !important; }
+.indicator-pink { background: #AABBC5 !important; }
+.indicator-gray { background: #C2CDD4 !important; }
+.algorithm-check { color: #6E927F !important; }
+.action-item:hover { background: #F4F7F9 !important; }
+.action-purple, .action-blue, .action-peach {
+  background: #E5EDF2 !important;
+  color: #526F85 !important;
+}
+.action-arrow { color: #91A0AA !important; }
+.donut-center { background: #FFFFFF !important; }
+.legend-dot.valid-dot { background: #526F85 !important; }
+.legend-dot.invalid-dot { background: #AABBC5 !important; }
+
+/* Validator */
+.validator-form label, .generator-card label, .cd-tool-card label { color: #405361 !important; }
+.validator-selected-info, .algorithm-info, .algorithm-detail-box,
+.validator-tip, .cd-number-preview, .cd-equation,
+.cd-experiment-stats div {
+  background: #F5F8FA !important;
+  border-color: #E2E9EE !important;
+}
+.validator-selected-info .selected-algorithm-name,
+.algorithm-info strong, .algorithm-metadata strong,
+.validator-tip strong, .algorithm-detail-box p { color: #405361 !important; }
+.validator-heading-icon, .algorithm-info-icon, .algorithm-count,
+.validator-tip-icon, .supported-algorithm.selected,
+.supported-algorithm-icon, .generator-heading-icon, .side-card-icon,
+.generator-step > span, .cd-header-symbol, .cd-stat-icon,
+.cd-tool-icon, .cd-weight-row strong, .cd-digits b {
+  background: #E5EDF2 !important;
+  color: #526F85 !important;
+}
+.supported-algorithm:hover, .experiment-tabs button:hover { border-color: #B7C9D5 !important; background: #F5F8FA !important; }
+.supported-algorithm.selected, .experiment-tabs button.active {
+  border-color: #C7D5DE !important;
+  background: #E5EDF2 !important;
+  color: #405B70 !important;
+}
+
+/* Generator */
+.algorithm-info { background: #F5F8FA !important; }
+.generated-number { background: #FFFFFFD9 !important; }
+.generated-number button { background: #E5EDF2 !important; color: #526F85 !important; }
+
+/* Dataset and experiment charts/tables */
+.dataset-live, .experiment-status { color: #60717E !important; background: #FFFFFF !important; }
+.dataset-stat.purple, .experiment-stat.purple { --accent: #526F85 !important; }
+.dataset-stat.blue, .experiment-stat.blue { --accent: #7893A8 !important; }
+.dataset-stat.green, .experiment-stat.green { --accent: #6E927F !important; }
+.dataset-stat.peach, .experiment-stat.peach { --accent: #9AAAB4 !important; }
+.algorithm-item { background: #F7F9FA !important; border-color: #E4EBEF !important; }
+.algorithm-item-top strong, .experiment-table td strong { color: #405B70 !important; }
+.algorithm-progress, .chart-track { background: #E7EEF2 !important; }
+.algorithm-valid, .chart-fill { background: #7893A8 !important; }
+.valid-dot { background: #6E927F !important; }
+.invalid-dot { background: #B66F73 !important; }
+.dataset-filters input, .dataset-filters select { background: #F7F9FA !important; }
+.dataset-table th, .experiment-table th { background: #EDF2F5 !important; color: #71808C !important; }
+.dataset-table td, .experiment-table td { color: #5D6D79 !important; border-bottom-color: #E8EEF2 !important; }
+.dataset-table tbody tr:hover, .experiment-table tbody tr:hover { background: #F7F9FA !important; }
+.algorithm-tag { background: #E5EDF2 !important; color: #526F85 !important; }
+.dataset-number { color: #405361 !important; }
+
+/* CustomDigit */
+.cd-number-preview, .cd-equation { color: #526F85 !important; }
+.cd-number-preview > span, .cd-weight-row span { color: #7893A8 !important; }
+.cd-digits strong { color: #405361 !important; }
+.cd-live-label { background: #EFF5F1 !important; color: #5E8C79 !important; border-color: #D7E5DC !important; }
+
+/* Keep success and error states semantic, but muted and non-orange. */
+.valid-result, .cd-result.success, .generated-result {
+  background: #EFF5F1 !important;
+  border-color: #D7E5DC !important;
+  color: #527B67 !important;
+}
+.invalid-result, .cd-result.failure, .generator-error, .experiment-error, .dataset-error, .cd-error {
+  background: #FAF1F1 !important;
+  border-color: #EBDCDD !important;
+  color: #A85F65 !important;
+}
+.cd-result.success .cd-generated-number span { color: #527B67 !important; }
+.cd-copy-button { background: #FFFFFF !important; border-color: #D7E5DC !important; color: #527B67 !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}

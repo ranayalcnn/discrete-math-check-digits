@@ -1,4 +1,3 @@
-
 import { useState } from 'react'
 
 import './App.css'
@@ -12,6 +11,9 @@ import Generator from './pages/Generator'
 import Experiments from './pages/Experiments'
 import Dataset from './pages/Dataset'
 import CustomDigit from './pages/CustomDigit'
+
+// Load the theme after page modules so its color overrides take precedence.
+import './styles/slate-ice-theme.css'
 
 function App() {
   const [activePage, setActivePage] = useState('Dashboard')

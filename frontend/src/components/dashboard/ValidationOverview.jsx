@@ -1,4 +1,3 @@
-
 import './ValidationOverview.css'
 
 function ValidationOverview({ mainStats, loading }) {
@@ -17,10 +16,10 @@ function ValidationOverview({ mainStats, loading }) {
   const chartStyle = {
     background: total > 0
       ? `conic-gradient(
-          #368568 0% ${validPercentage}%,
-          #D47769 ${validPercentage}% 100%
+          #526F85 0% ${validPercentage}%,
+          #AABBC5 ${validPercentage}% 100%
         )`
-      : '#EEEAF4',
+      : '#E5EDF2',
   }
 
   return (
@@ -57,9 +56,7 @@ function ValidationOverview({ mainStats, loading }) {
           <div className="legend-item">
             <span className="legend-dot valid-dot" />
             <div>
-              <strong>
-                {loading ? '...' : valid}
-              </strong>
+              <strong>{loading ? '...' : valid}</strong>
               <span>Valid records · {validPercentage}%</span>
             </div>
           </div>
@@ -67,9 +64,7 @@ function ValidationOverview({ mainStats, loading }) {
           <div className="legend-item">
             <span className="legend-dot invalid-dot" />
             <div>
-              <strong>
-                {loading ? '...' : invalid}
-              </strong>
+              <strong>{loading ? '...' : invalid}</strong>
               <span>Invalid records · {invalidPercentage}%</span>
             </div>
           </div>

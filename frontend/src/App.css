@@ -1,28 +1,28 @@
-
 :root {
   font-family: 'DM Sans', sans-serif;
-  color: #25243A;
-  background: #F7F7FA;
+  color: #293746;
+  background: #F4F7F9;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 
-  --color-primary: #6955A5;
-  --color-primary-dark: #55428F;
-  --color-primary-light: #F0EDFA;
+  /* Slate & Ice palette */
+  --color-primary: #526F85;
+  --color-primary-dark: #405B70;
+  --color-primary-light: #E5EDF2;
 
-  --color-blue: #477DA5;
-  --color-green: #368568;
-  --color-red: #B95F50;
-  --color-orange: #A96C3D;
+  --color-blue: #7893A8;
+  --color-green: #5E8C79;
+  --color-red: #B66F73;
+  --color-orange: #7893A8;
 
-  --color-text: #25243A;
-  --color-muted: #68657A;
-  --color-border: #E5E3EC;
-  --color-background: #F7F7FA;
+  --color-text: #293746;
+  --color-muted: #71808C;
+  --color-border: #DCE4E9;
+  --color-background: #F4F7F9;
   --color-white: #FFFFFF;
 
   --surface: #FFFFFF;
-  --surface-soft: #F5F3FA;
+  --surface-soft: #EDF2F5;
 
   --radius-sm: 7px;
   --radius-md: 10px;
@@ -30,14 +30,11 @@
   --radius-xl: 16px;
 
   --shadow-card: none;
-  --shadow-hover: 0 4px 14px rgba(37, 36, 58, 0.06);
-
+  --shadow-hover: 0 4px 14px rgba(41, 55, 70, 0.08);
   --page-padding: 32px;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 html {
   min-width: 320px;
@@ -52,25 +49,10 @@ body {
   font-size: 14px;
 }
 
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-}
-
-#root {
-  min-height: 100vh;
-}
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.6; }
+#root { min-height: 100vh; }
 
 .eyebrow {
   display: block;
@@ -81,15 +63,9 @@ button:disabled {
   text-transform: uppercase;
 }
 
-.page-intro,
-.dataset-header,
-.experiments-header {
-  margin-bottom: 28px;
-}
+.page-intro, .dataset-header, .experiments-header { margin-bottom: 28px; }
 
-.page-intro h1,
-.dataset-header h1,
-.experiments-header h1 {
+.page-intro h1, .dataset-header h1, .experiments-header h1 {
   margin: 9px 0 7px;
   color: var(--color-text);
   font-family: 'Outfit', sans-serif;
@@ -98,49 +74,29 @@ button:disabled {
   letter-spacing: -0.6px;
 }
 
-.page-intro h1 span,
-.dataset-header h1 span,
-.experiments-header h1 span {
+.page-intro h1 span, .dataset-header h1 span, .experiments-header h1 span {
   color: var(--color-primary);
 }
 
-.page-intro p,
-.dataset-header p,
-.experiments-header p {
+.page-intro p, .dataset-header p, .experiments-header p {
   margin: 0;
   color: var(--color-muted);
   font-size: 14px;
   line-height: 1.65;
 }
 
-input,
-select,
-textarea {
-  color: var(--color-text);
-}
+input, select, textarea { color: var(--color-text); }
 
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible,
-button:focus-visible {
-  outline: 3px solid rgba(105, 85, 165, 0.28);
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible {
+  outline: 3px solid rgba(82, 111, 133, 0.25);
   outline-offset: 2px;
 }
 
 @media (max-width: 900px) {
-  :root {
-    --page-padding: 24px;
-  }
+  :root { --page-padding: 24px; }
 }
 
 @media (max-width: 600px) {
-  :root {
-    --page-padding: 16px;
-  }
-
-  .page-intro h1,
-  .dataset-header h1,
-  .experiments-header h1 {
-    font-size: 27px;
-  }
+  :root { --page-padding: 16px; }
+  .page-intro h1, .dataset-header h1, .experiments-header h1 { font-size: 27px; }
 }
