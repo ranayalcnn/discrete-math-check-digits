@@ -1,19 +1,16 @@
 
-function StatCard({ title, value, description, icon, color, delay }) {
+function StatCard({ title, value, description, color, delay }) {
   return (
     <article
       className={`stat-card stat-${color} animate-fade-up ${delay}`}
     >
-      <div className="stat-card-top">
-        <span className="stat-title">{title}</span>
-        <span className="stat-icon">{icon}</span>
-      </div>
+      <span className="stat-title">{title}</span>
 
       <div className="stat-value">{value}</div>
 
-      <div className="stat-description">
+      <p className="stat-description">
         {description}
-      </div>
+      </p>
     </article>
   )
 }

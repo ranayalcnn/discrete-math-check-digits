@@ -1,37 +1,36 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
 
 :root {
   font-family: 'DM Sans', sans-serif;
-  color: #25243a;
-  background: #f6f7fb;
+  color: #25243A;
+  background: #F7F7FA;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 
-  --color-primary: #7562b5;
-  --color-primary-dark: #62509f;
-  --color-primary-light: #f0edfa;
+  --color-primary: #6955A5;
+  --color-primary-dark: #55428F;
+  --color-primary-light: #F0EDFA;
 
-  --color-blue: #7da9cf;
-  --color-green: #5b9b7c;
-  --color-red: #c87979;
-  --color-orange: #c58d68;
+  --color-blue: #477DA5;
+  --color-green: #368568;
+  --color-red: #B95F50;
+  --color-orange: #A96C3D;
 
-  --color-text: #25243a;
-  --color-muted: #85849a;
-  --color-border: #e9e9f1;
-  --color-background: #f6f7fb;
-  --color-white: #ffffff;
+  --color-text: #25243A;
+  --color-muted: #68657A;
+  --color-border: #E5E3EC;
+  --color-background: #F7F7FA;
+  --color-white: #FFFFFF;
 
-  --surface: #ffffff;
-  --surface-soft: #fafaff;
+  --surface: #FFFFFF;
+  --surface-soft: #F5F3FA;
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
+  --radius-sm: 7px;
+  --radius-md: 10px;
+  --radius-lg: 13px;
+  --radius-xl: 16px;
 
-  --shadow-card: 0 2px 10px rgba(35, 33, 60, 0.035);
-  --shadow-hover: 0 8px 24px rgba(35, 33, 60, 0.07);
+  --shadow-card: none;
+  --shadow-hover: 0 4px 14px rgba(37, 36, 58, 0.06);
 
   --page-padding: 32px;
 }
@@ -50,6 +49,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background: var(--color-background);
+  font-size: 14px;
 }
 
 button,
@@ -65,6 +65,7 @@ button {
 
 button:disabled {
   cursor: not-allowed;
+  opacity: 0.6;
 }
 
 #root {
@@ -74,9 +75,9 @@ button:disabled {
 .eyebrow {
   display: block;
   color: var(--color-primary);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
   text-transform: uppercase;
 }
 
@@ -94,7 +95,7 @@ button:disabled {
   font-family: 'Outfit', sans-serif;
   font-size: 32px;
   font-weight: 700;
-  letter-spacing: -0.8px;
+  letter-spacing: -0.6px;
 }
 
 .page-intro h1 span,
@@ -108,14 +109,8 @@ button:disabled {
 .experiments-header p {
   margin: 0;
   color: var(--color-muted);
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-.eyebrow,
-.cd-eyebrow,
-.cd-section-label {
-  text-transform: uppercase;
+  font-size: 14px;
+  line-height: 1.65;
 }
 
 input,
@@ -128,36 +123,8 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 button:focus-visible {
-  outline: 3px solid rgba(117, 98, 181, 0.18);
+  outline: 3px solid rgba(105, 85, 165, 0.28);
   outline-offset: 2px;
-}
-
-button:disabled {
-  opacity: 0.6;
-}
-
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes pageFade {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 @media (max-width: 900px) {

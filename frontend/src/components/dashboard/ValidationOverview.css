@@ -2,63 +2,60 @@
 .dashboard-panel {
   min-width: 0;
   height: 100%;
-  padding: 23px;
-  border: 1px solid var(--border-color);
-  border-radius: var(--card-radius);
-  background: var(--surface);
-  box-shadow: var(--card-shadow);
+  padding: 25px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: none;
 }
 
 .panel-heading {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 
 .panel-heading h2 {
-  margin: 6px 0 0;
-  color: var(--text-primary);
+  margin: 6px 0 5px;
+  color: var(--color-text);
   font-family: 'Outfit', sans-serif;
-  font-size: 20px;
+  font-size: 21px;
   font-weight: 700;
 }
 
-.panel-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 17px;
+.panel-description {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .validation-content {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 35px;
-  min-height: 170px;
+  gap: 38px;
+  min-height: 190px;
 }
 
 .donut-wrapper {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .donut-chart {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 140px;
-  height: 140px;
+  width: 158px;
+  height: 158px;
   border-radius: 50%;
   position: relative;
+  transition: background 0.3s ease;
 }
 
 .donut-center {
@@ -66,90 +63,94 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 102px;
-  height: 102px;
+  width: 116px;
+  height: 116px;
   border-radius: 50%;
-  background: #FFFFFF;
+  background: #fff;
 }
 
 .donut-center strong {
-  color: var(--text-primary);
+  color: var(--color-text);
   font-family: 'Outfit', sans-serif;
-  font-size: 29px;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .donut-center span {
-  color: var(--text-secondary);
-  font-size: 10px;
+  margin-top: 4px;
+  color: #68657A;
+  font-size: 12px;
 }
 
 .validation-legend {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 25px;
 }
 
 .legend-item {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
 }
 
 .legend-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
   flex-shrink: 0;
 }
 
 .valid-dot {
-  background: #78B99C;
+  background: #368568;
 }
 
 .invalid-dot {
-  background: #D99B91;
+  background: #D47769;
 }
 
 .legend-item div {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 
 .legend-item strong {
-  color: #454057;
-  font-size: 13px;
+  color: var(--color-text);
+  font-size: 16px;
+  font-weight: 700;
 }
 
 .legend-item div span {
-  color: var(--text-secondary);
-  font-size: 10px;
+  color: #68657A;
+  font-size: 12px;
 }
 
 .validation-footer {
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  margin-top: 17px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border-color);
-  color: var(--text-secondary);
-  font-size: 10px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid var(--color-border);
+  color: #68657A;
+  font-size: 12px;
 }
 
 @media (max-width: 700px) {
   .validation-content {
-    gap: 20px;
+    gap: 24px;
   }
 
   .donut-chart {
-    width: 120px;
-    height: 120px;
+    width: 135px;
+    height: 135px;
   }
 
   .donut-center {
-    width: 88px;
-    height: 88px;
+    width: 99px;
+    height: 99px;
   }
 }
 

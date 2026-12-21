@@ -17,10 +17,10 @@ function ValidationOverview({ mainStats, loading }) {
   const chartStyle = {
     background: total > 0
       ? `conic-gradient(
-          #7BC9A5 0% ${validPercentage}%,
-          #F3A58F ${validPercentage}% 100%
+          #368568 0% ${validPercentage}%,
+          #D47769 ${validPercentage}% 100%
         )`
-      : '#EAE8F2',
+      : '#EEEAF4',
   }
 
   return (
@@ -29,14 +29,23 @@ function ValidationOverview({ mainStats, loading }) {
         <div>
           <span className="eyebrow">DATA ANALYSIS</span>
           <h2>Validation overview</h2>
+          <p className="panel-description">
+            Distribution of valid and invalid dataset records.
+          </p>
         </div>
-
-        <span className="panel-icon">◉</span>
       </div>
 
       <div className="validation-content">
         <div className="donut-wrapper">
-          <div className="donut-chart" style={chartStyle}>
+          <div
+            className="donut-chart"
+            style={chartStyle}
+            role="img"
+            aria-label={
+              `Dataset contains ${valid} valid records (${validPercentage}%) ` +
+              `and ${invalid} invalid records (${invalidPercentage}%).`
+            }
+          >
             <div className="donut-center">
               <strong>{loading ? '...' : total}</strong>
               <span>Total records</span>
@@ -46,22 +55,22 @@ function ValidationOverview({ mainStats, loading }) {
 
         <div className="validation-legend">
           <div className="legend-item">
-            <span className="legend-dot valid-dot"></span>
+            <span className="legend-dot valid-dot" />
             <div>
               <strong>
-                {loading ? '...' : `${valid} Valid`}
+                {loading ? '...' : valid}
               </strong>
-              <span>{validPercentage}% of dataset</span>
+              <span>Valid records · {validPercentage}%</span>
             </div>
           </div>
 
           <div className="legend-item">
-            <span className="legend-dot invalid-dot"></span>
+            <span className="legend-dot invalid-dot" />
             <div>
               <strong>
-                {loading ? '...' : `${invalid} Invalid`}
+                {loading ? '...' : invalid}
               </strong>
-              <span>{invalidPercentage}% of dataset</span>
+              <span>Invalid records · {invalidPercentage}%</span>
             </div>
           </div>
         </div>
