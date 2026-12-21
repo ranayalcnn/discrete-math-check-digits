@@ -1,3 +1,4 @@
+
 # CheckMate – Check Digit Validators and Generators
 
 **Course:** Discrete Mathematics for Software Engineering  
@@ -99,7 +100,7 @@ discrete-math-check-digits/
 ├── docs/
 │   ├── ai_use_declaration.md
 │   ├── contribution_form.md
-│   ├── design_document_template.md
+│   ├── design_document.md
 │   └── report_outline.md
 │
 ├── frontend/
@@ -156,7 +157,7 @@ The `frontend/src` directory contains the React application:
 - `services/api.js`: Functions used to communicate with the backend API.
 - `styles/`: Shared styles and animations.
 
-The `docs/` directory contains project documentation and submission-related files.
+The `docs/` directory contains the AI use declaration, contribution form, design document, and report outline.
 
 ## 6. Installation and Setup
 
