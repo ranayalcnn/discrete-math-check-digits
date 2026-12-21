@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 
 import './App.css'
@@ -11,29 +12,6 @@ import Generator from './pages/Generator'
 import Experiments from './pages/Experiments'
 import Dataset from './pages/Dataset'
 import CustomDigit from './pages/CustomDigit'
-
-function PlaceholderPage({ title }) {
-  return (
-    <section className="dashboard">
-      <div className="welcome-section">
-        <div>
-          <span className="eyebrow">CHECK DIGITS TOOLKIT</span>
-
-          <h1>
-            {title} <span>Workspace.</span>
-          </h1>
-
-          <p>
-            This section will be developed in the next stage
-            of the project.
-          </p>
-        </div>
-
-        <div className="welcome-decoration">✳</div>
-      </div>
-    </section>
-  )
-}
 
 function App() {
   const [activePage, setActivePage] = useState('Dashboard')
