@@ -219,9 +219,18 @@ The overall adjacent-swap detection rate was **95.03%** for the tested records. 
 
 CustomDigit was evaluated separately using the generated dataset stored in `data/customdigit_numbers.txt`.
 
-The dataset generation script creates 100 valid records using a fixed random seed. The separate experiment evaluates single-digit substitutions and adjacent-digit swaps using the same error-generation and detection-rate functions used by the standard schemes.
+The dataset generation script creates 100 valid records using a fixed random seed. The experiment produced the following results:
 
-These results are considered separately from the P4A dataset experiments because CustomDigit is an additional algorithm and is not one of the five assigned identification-number schemes.
+| Error type | Detected errors | Tried errors | Detection rate |
+|---|---:|---:|---:|
+| Single-digit substitutions | 9,010 | 9,010 | 100% |
+| Adjacent swaps | 814 | 814 | 100% |
+
+The experiment detected all generated single-digit substitutions and adjacent swaps in the 100 valid CustomDigit records.
+
+These results indicate that the implemented CustomDigit algorithm performed successfully against both tested error types on the generated dataset. However, these experimental results do not establish that every possible error pattern will always be detected.
+
+CustomDigit results are considered separately from the P4A dataset experiments because CustomDigit is an additional algorithm and is not one of the five assigned identification-number schemes.
 
 ## 6. Extensions
 
@@ -235,6 +244,8 @@ The extension includes:
 - A separate experiment for single-digit substitutions and adjacent swaps.
 - Automated tests covering generation, validation, and error detection.
 
+The CustomDigit experiment used 100 generated valid records and achieved a 100% detection rate for both single-digit substitutions and adjacent swaps in the tested cases.
+
 The CustomDigit implementation provides an additional opportunity to apply weighted sums and modular arithmetic to a check-digit system.
 
 ## 7. Conclusion
@@ -243,7 +254,7 @@ This project implemented five check-digit validation and generation schemes usin
 
 All five standard schemes detected every single-digit substitution generated in the experiments. However, their adjacent-swap detection rates differed. ISBN-10 and IBAN detected all tested swaps, while UPC-A, Luhn, and TCKN had some undetected cases. These results demonstrate how modular arithmetic and weighted sums influence the error-detection capabilities of check-digit systems.
 
-An additional CustomDigit algorithm was also developed and evaluated separately. The project included automated tests for the standard algorithms and the additional implementation, with nine tests passing in the latest verified test run.
+An additional CustomDigit algorithm was also developed and evaluated separately. In its experiment, CustomDigit detected all 9,010 generated single-digit substitutions and all 814 generated adjacent swaps. The project included automated tests for the standard algorithms and the additional implementation, with nine tests passing in the latest verified test run.
 
 The project provided practical experience in translating mathematical definitions into algorithms, designing test cases, processing structured input data, and interpreting experimental results. It also showed that passing unit tests and detecting common errors do not eliminate every possible limitation of a validation scheme.
 
