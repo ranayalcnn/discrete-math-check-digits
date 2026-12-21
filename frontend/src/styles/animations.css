@@ -1,133 +1,383 @@
+/*
+ * CHECKMATE — DETAILED MOTION SYSTEM
+ * Replace frontend/src/styles/animations.css with this file.
+ * Designed around the existing Slate & Ice theme and current class names.
+ */
 
-/* =================================
-   CHECKMATE - GLOBAL ANIMATIONS
-================================= */
-
-/* 1. Fade In */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+:root {
+  --cm-ease: cubic-bezier(.22, 1, .36, 1);
+  --cm-ease-soft: cubic-bezier(.2, .7, .2, 1);
+  --cm-fast: 180ms;
+  --cm-medium: 320ms;
+  --cm-slow: 560ms;
 }
 
-/* 2. Fade Up */
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* ---------- Keyframes ---------- */
+@keyframes cm-page-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-/* 3. Fade Down */
-@keyframes fadeDown {
-  from {
-    opacity: 0;
-    transform: translateY(-18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+@keyframes cm-item-enter {
+  from { opacity: 0; transform: translateY(16px) scale(.992); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* 4. Scale In */
-@keyframes scaleIn {
-  from {
-    opacity: 0;
-    transform: scale(0.94);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+@keyframes cm-soft-enter {
+  from { opacity: 0; transform: scale(.975); }
+  to   { opacity: 1; transform: scale(1); }
 }
 
-/* 5. Float */
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-9px);
-  }
+@keyframes cm-result-enter {
+  0%   { opacity: 0; transform: translateY(9px) scale(.985); }
+  70%  { opacity: 1; transform: translateY(-2px) scale(1.003); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* 6. Soft Pulse */
-@keyframes softPulse {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.04);
-  }
+@keyframes cm-check-pop {
+  0%   { opacity: 0; transform: scale(.55) rotate(-12deg); }
+  65%  { opacity: 1; transform: scale(1.12) rotate(3deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
 }
 
-/* 7. Slide From Left */
-@keyframes slideFromLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-22px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+@keyframes cm-line-grow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
 }
 
-/* =================================
-   REUSABLE ANIMATION CLASSES
-================================= */
-
-.animate-fade-in {
-  animation: fadeIn 0.6s ease both;
+@keyframes cm-dot-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(94, 140, 121, 0); }
+  50%      { box-shadow: 0 0 0 5px rgba(94, 140, 121, .12); }
 }
 
-.animate-fade-up {
-  animation: fadeUp 0.6s ease both;
+@keyframes cm-spin {
+  to { transform: rotate(360deg); }
 }
 
-.animate-fade-down {
-  animation: fadeDown 0.5s ease both;
+@keyframes cm-shimmer {
+  from { background-position: 120% 0; }
+  to   { background-position: -120% 0; }
 }
 
-.animate-scale-in {
-  animation: scaleIn 0.5s ease both;
+/* ---------- Page entrance ---------- */
+.page-content {
+  animation: cm-page-enter 360ms var(--cm-ease) both;
 }
 
-.animate-float {
-  animation: float 3s ease-in-out infinite;
+.page-inner > * {
+  animation: cm-item-enter 520ms var(--cm-ease) both;
 }
 
-.animate-pulse {
-  animation: softPulse 2.5s ease-in-out infinite;
+.page-inner > *:nth-child(1) { animation-delay: 35ms; }
+.page-inner > *:nth-child(2) { animation-delay: 90ms; }
+.page-inner > *:nth-child(3) { animation-delay: 145ms; }
+.page-inner > *:nth-child(4) { animation-delay: 200ms; }
+.page-inner > *:nth-child(5) { animation-delay: 255ms; }
+.page-inner > *:nth-child(6) { animation-delay: 310ms; }
+
+/* ---------- Dashboard ---------- */
+.dashboard-hero {
+  animation: cm-soft-enter 620ms var(--cm-ease) both;
 }
 
-.animate-slide-left {
-  animation: slideFromLeft 0.6s ease both;
+.stat-card,
+.dashboard-main-grid > *,
+.dashboard-panel,
+.algorithm-item,
+.action-item {
+  animation: cm-item-enter 560ms var(--cm-ease) both;
 }
 
-/* Stagger delays */
-.delay-1 { animation-delay: 0.1s; }
-.delay-2 { animation-delay: 0.2s; }
-.delay-3 { animation-delay: 0.3s; }
-.delay-4 { animation-delay: 0.4s; }
-.delay-5 { animation-delay: 0.5s; }
-.delay-6 { animation-delay: 0.6s; }
+.stat-card:nth-child(1) { animation-delay: 90ms; }
+.stat-card:nth-child(2) { animation-delay: 155ms; }
+.stat-card:nth-child(3) { animation-delay: 220ms; }
+.stat-card:nth-child(4) { animation-delay: 285ms; }
 
-/* Accessibility */
+.dashboard-main-grid > *:nth-child(1) { animation-delay: 180ms; }
+.dashboard-main-grid > *:nth-child(2) { animation-delay: 250ms; }
+
+.stat-value,
+.stat-number {
+  transition: color var(--cm-medium) ease;
+}
+
+/* ---------- Shared cards ---------- */
+.stat-card,
+.dashboard-panel,
+.validator-card,
+.validator-info-card,
+.validator-algorithms-card,
+.generator-card,
+.generator-side-card,
+.experiment-card,
+.dataset-card,
+.dataset-stat,
+.cd-header,
+.cd-intro,
+.cd-tool-card,
+.cd-formula-card,
+.cd-experiment,
+.algorithm-item {
+  transition:
+    transform var(--cm-medium) var(--cm-ease),
+    box-shadow var(--cm-medium) var(--cm-ease-soft),
+    border-color var(--cm-fast) ease,
+    background-color var(--cm-fast) ease;
+  will-change: auto;
+}
+
+.stat-card:hover,
+.dashboard-panel:hover,
+.validator-card:hover,
+.validator-info-card:hover,
+.validator-algorithms-card:hover,
+.generator-card:hover,
+.generator-side-card:hover,
+.experiment-card:hover,
+.dataset-card:hover,
+.dataset-stat:hover,
+.cd-tool-card:hover,
+.cd-formula-card:hover,
+.cd-experiment:hover,
+.algorithm-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(41, 55, 70, .075);
+}
+
+/* ---------- Sidebar / navigation ---------- */
+.nav-item {
+  position: relative;
+  overflow: hidden;
+  transition:
+    color var(--cm-fast) ease,
+    background-color var(--cm-fast) ease,
+    transform var(--cm-fast) var(--cm-ease);
+}
+
+.nav-item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--color-primary, #526F85);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform var(--cm-medium) var(--cm-ease);
+}
+
+.nav-item.active::after { transform: scaleY(1); }
+.nav-item:hover { transform: translateX(2px); }
+
+.nav-icon {
+  transition: transform var(--cm-medium) var(--cm-ease);
+}
+.nav-item:hover .nav-icon { transform: scale(1.08); }
+
+/* ---------- Buttons, tabs, algorithm selection ---------- */
+button,
+a,
+.supported-algorithm,
+.experiment-tabs button,
+.action-item {
+  transition:
+    color var(--cm-fast) ease,
+    background-color var(--cm-fast) ease,
+    border-color var(--cm-fast) ease,
+    box-shadow var(--cm-fast) ease,
+    transform var(--cm-fast) var(--cm-ease);
+}
+
+button:hover:not(:disabled) {
+  box-shadow: 0 5px 14px rgba(41, 55, 70, .08);
+}
+
+button:active:not(:disabled) { transform: scale(.98); }
+
+.supported-algorithm,
+.experiment-tabs button {
+  transition:
+    background-color var(--cm-fast) ease,
+    border-color var(--cm-fast) ease,
+    color var(--cm-fast) ease,
+    transform var(--cm-medium) var(--cm-ease);
+}
+
+.supported-algorithm.selected,
+.experiment-tabs button.active {
+  animation: cm-soft-enter 220ms ease both;
+}
+
+/* ---------- Forms and validation / generation results ---------- */
+input,
+select,
+textarea {
+  transition:
+    border-color var(--cm-fast) ease,
+    box-shadow var(--cm-fast) ease,
+    background-color var(--cm-fast) ease;
+}
+
+.validate-button,
+.generate-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.validate-button::after,
+.generate-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.16) 50%, transparent 65%);
+  background-size: 220% 100%;
+  background-position: 120% 0;
+  transition: background-position 550ms ease;
+  pointer-events: none;
+}
+
+.validate-button:hover::after,
+.generate-button:hover::after {
+  background-position: -120% 0;
+}
+
+.validation-result,
+.generated-result,
+.generator-error,
+.cd-result,
+.dashboard-error,
+.experiment-error,
+.dataset-error {
+  animation: cm-result-enter 460ms var(--cm-ease) both;
+  transform-origin: top center;
+}
+
+.result-symbol,
+.generated-check,
+.cd-result > strong {
+  animation: cm-check-pop 520ms var(--cm-ease) both;
+}
+
+/* ---------- Dataset / experiment tables ---------- */
+.dataset-table tbody tr,
+.experiment-table tbody tr {
+  transition:
+    background-color var(--cm-fast) ease,
+    transform var(--cm-fast) var(--cm-ease);
+}
+
+.dataset-table tbody tr:hover,
+.experiment-table tbody tr:hover {
+  transform: translateX(2px);
+}
+
+.dataset-table tbody tr,
+.experiment-table tbody tr {
+  animation: cm-page-enter 360ms ease both;
+}
+
+.dataset-table tbody tr:nth-child(1),
+.experiment-table tbody tr:nth-child(1) { animation-delay: 20ms; }
+.dataset-table tbody tr:nth-child(2),
+.experiment-table tbody tr:nth-child(2) { animation-delay: 40ms; }
+.dataset-table tbody tr:nth-child(3),
+.experiment-table tbody tr:nth-child(3) { animation-delay: 60ms; }
+.dataset-table tbody tr:nth-child(4),
+.experiment-table tbody tr:nth-child(4) { animation-delay: 80ms; }
+.dataset-table tbody tr:nth-child(5),
+.experiment-table tbody tr:nth-child(5) { animation-delay: 100ms; }
+
+/* ---------- Charts and progress indicators ---------- */
+.algorithm-valid,
+.chart-fill {
+  transform-origin: left center;
+  animation: cm-line-grow 850ms var(--cm-ease) both;
+}
+
+.algorithm-progress,
+.chart-track {
+  overflow: hidden;
+}
+
+.donut-chart,
+.donut,
+.validation-donut {
+  animation: cm-soft-enter 800ms var(--cm-ease) both;
+}
+
+/* ---------- CustomDigit ---------- */
+.cd-header-symbol {
+  animation: cm-soft-enter 700ms var(--cm-ease) both;
+}
+
+.cd-digits b {
+  display: inline-block;
+  animation: cm-check-pop 650ms 180ms var(--cm-ease) both;
+}
+
+.cd-live-label {
+  animation: cm-dot-pulse 2.8s ease-in-out infinite;
+}
+
+/* ---------- Loading affordances (only known loading text states) ---------- */
+button:disabled {
+  cursor: wait;
+}
+
+button:disabled,
+button[aria-busy="true"] {
+  transition: opacity var(--cm-fast) ease;
+}
+
+/* Existing utility class compatibility */
+.animate-fade-in { animation: cm-page-enter 520ms var(--cm-ease) both; }
+.animate-fade-up { animation: cm-item-enter 560ms var(--cm-ease) both; }
+.animate-fade-down { animation: cm-item-enter 560ms var(--cm-ease) both; }
+.animate-scale-in { animation: cm-soft-enter 520ms var(--cm-ease) both; }
+.animate-slide-left { animation: cm-item-enter 520ms var(--cm-ease) both; }
+.animate-float,
+.animate-pulse { animation: none; } /* no constant decorative movement */
+
+.delay-1 { animation-delay: 100ms; }
+.delay-2 { animation-delay: 180ms; }
+.delay-3 { animation-delay: 260ms; }
+.delay-4 { animation-delay: 340ms; }
+.delay-5 { animation-delay: 420ms; }
+.delay-6 { animation-delay: 500ms; }
+
+/* ---------- Reduced motion accessibility ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
+    animation-duration: .01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+
+  .stat-card:hover,
+  .dashboard-panel:hover,
+  .validator-card:hover,
+  .validator-info-card:hover,
+  .validator-algorithms-card:hover,
+  .generator-card:hover,
+  .generator-side-card:hover,
+  .experiment-card:hover,
+  .dataset-card:hover,
+  .dataset-stat:hover,
+  .cd-tool-card:hover,
+  .cd-formula-card:hover,
+  .cd-experiment:hover,
+  .algorithm-item:hover,
+  .nav-item:hover,
+  .dataset-table tbody tr:hover,
+  .experiment-table tbody tr:hover,
+  button:active:not(:disabled) {
+    transform: none !important;
+    box-shadow: none !important;
   }
 }
